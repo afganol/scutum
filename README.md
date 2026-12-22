@@ -1,15 +1,13 @@
-# Self-Improvement RPG (PWA)
+# Scutum — Self-Improvement RPG (v2)
 
-Minimalistyczna, czarno-biała aplikacja self-improvement w stylu Apple z czcionką **Cal Sans**, systemem XP, poziomami, **Quit Habits** (automatyczne naliczanie i kara 50% przy wpadce), zakładką **Cele**, 6-kątnym wykresem pajęczynowym oraz obsługą **PWA**.
-
-## Pliki w paczce
-- `index.html` — cała aplikacja (HTML, CSS, JS)
-- `manifest.json` — konfiguracja PWA do instalacji na iPhone i Androidzie
-- `sw.js` — Service Worker (tryb offline i cache)
-- `icon-180.png`, `icon-192.png`, `icon-512.png` — ikony aplikacji
-
-## Jak uruchomić na GitHub Pages (i iPhone)
-1. Wrzuć wszystkie pliki z tego folderu do repozytorium na GitHubie.
-2. Włącz **Settings → Pages → Deploy from a branch (main / root)**.
-3. Otwórz link na iPhone w **Safari**.
-4. Kliknij **Udostępnij → Do ekranu początkowego**.
+## Nowości w v2
+- Nagłówek **Dzień X/90** (z konfiguracją długości sezonu w Ustawieniach)
+- Zamienione miejscami **Streak** (prawy górny róg) i **LVL** (karta postępu XP)
+- Płynne animacje (wchodzenie kafelków, pop-check, animacje ikon, modali i przycisków)
+- Poziomy trudności zamiast ręcznego wpisywania XP (**Łatwy / Średni / Trudny / Ekstremalny**)
+- Wyśrodkowane modale z efektem **gloss / frosted glass**
+- Usunięty napis „auto-naliczanie”
+- **Pajęczyna celu** pod aktualnym stanem atrybutów (z własnymi suwakami)
+- Nawigacja z ikonami SVG zamiast samego tekstu
+- Zmiękczona paleta barw (ciemny grafit `#111113` i ciepła biel `#f2f2f4`)
+- Możliwość ustawienia własnego tła aplikacji (plik lub URL, np. grafika szachów *You vs You*)

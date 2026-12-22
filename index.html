@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Self-Improvement RPG</title>
+  <title>Scutum — Self-Improvement RPG</title>
 
   <!-- PWA / Apple Web App -->
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#111113" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="SI RPG" />
+  <meta name="apple-mobile-web-app-title" content="Scutum" />
   <link rel="apple-touch-icon" href="icon-180.png" />
 
   <!-- Fonts: Cal Sans + Inter -->
@@ -20,27 +20,50 @@
 
   <style>
     :root {
-      --bg: #000000;
-      --surface: #111111;
-      --surface-2: #1a1a1a;
-      --border: #262626;
-      --text: #ffffff;
-      --muted: #8e8e93;
-      --danger: #ff3b30;
-      --invert-bg: #ffffff;
-      --invert-text: #000000;
+      --bg: #111113;
+      --bg-overlay: rgba(17, 17, 19, 0.72);
+      --surface: rgba(28, 28, 30, 0.78);
+      --surface-solid: #1c1c1e;
+      --surface-2: rgba(44, 44, 46, 0.75);
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #e5e5e7;
+      --muted: #98989d;
+      --danger: #ff453a;
+      --danger-soft: rgba(255, 69, 58, 0.14);
+      --invert-bg: #e5e5e7;
+      --invert-text: #111113;
+      --glass-bg: rgba(28, 28, 32, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      --radar-grid: rgba(255, 255, 255, 0.12);
+      --radar-current: #e5e5e7;
+      --radar-current-fill: rgba(229, 229, 231, 0.16);
+      --radar-target: rgba(229, 229, 231, 0.45);
+      --radar-target-fill: rgba(229, 229, 231, 0.06);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html.light {
-      --bg: #ffffff;
-      --surface: #f5f5f7;
-      --surface-2: #ebebee;
-      --border: #e0e0e4;
-      --text: #000000;
+      --bg: #f2f2f4;
+      --bg-overlay: rgba(242, 242, 244, 0.78);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(229, 229, 234, 0.72);
+      --border: rgba(0, 0, 0, 0.08);
+      --text: #1c1c1e;
       --muted: #6e6e73;
-      --danger: #ff3b30;
-      --invert-bg: #000000;
-      --invert-text: #ffffff;
+      --danger: #d70015;
+      --danger-soft: rgba(215, 0, 21, 0.10);
+      --invert-bg: #1c1c1e;
+      --invert-text: #f2f2f4;
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+      --radar-grid: rgba(0, 0, 0, 0.10);
+      --radar-current: #1c1c1e;
+      --radar-current-fill: rgba(28, 28, 30, 0.14);
+      --radar-target: rgba(28, 28, 30, 0.42);
+      --radar-target-fill: rgba(28, 28, 30, 0.05);
     }
 
     * {
@@ -50,11 +73,34 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
       min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Custom Wallpaper Layer */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: opacity 0.4s ease;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--bg-overlay);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: background 0.35s ease;
     }
 
     h1, h2, h3, .cal {
@@ -66,14 +112,17 @@
     .app {
       max-width: 480px;
       margin: 0 auto;
-      padding: calc(16px + env(safe-area-inset-top)) 16px 24px;
+      padding: calc(18px + env(safe-area-inset-top)) 16px 24px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform 0.25s var(--spring), background 0.3s ease, border-color 0.3s ease;
     }
 
     .row {
@@ -87,10 +136,15 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 10px 14px;
       font: 500 14px 'Inter', sans-serif;
       cursor: pointer;
+      transition: transform 0.18s var(--spring), opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
     }
 
     .btn-primary {
@@ -102,24 +156,24 @@
 
     .btn-danger {
       color: var(--danger);
-      border-color: rgba(255, 59, 48, 0.35);
-      background: transparent;
+      border-color: rgba(255, 69, 58, 0.30);
+      background: var(--danger-soft);
     }
 
     .progress-track {
       width: 100%;
-      height: 6px;
+      height: 7px;
       background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .progress-fill {
       height: 100%;
       background: var(--text);
       border-radius: 999px;
-      transition: width 0.25s ease;
+      transition: width 0.55s var(--spring);
     }
 
     .days-bar {
@@ -139,12 +193,20 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.22s var(--spring), background 0.25s ease, color 0.25s ease;
+    }
+
+    .day-pill:active {
+      transform: scale(0.92);
     }
 
     .day-pill.active {
       background: var(--invert-bg);
       color: var(--invert-text);
       border-color: var(--invert-bg);
+      transform: translateY(-1px);
     }
 
     .habit-item {
@@ -155,13 +217,35 @@
       padding: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       margin-bottom: 10px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      animation: itemIn 0.35s var(--spring) both;
+      transition: transform 0.22s var(--spring), border-color 0.2s ease, opacity 0.25s ease;
+    }
+
+    .habit-item:active {
+      transform: scale(0.985);
+    }
+
+    @keyframes itemIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-section {
+      animation: viewFade 0.32s var(--spring);
     }
 
     .check {
-      width: 24px;
-      height: 24px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
       border: 1.5px solid var(--muted);
       display: flex;
@@ -171,12 +255,20 @@
       flex-shrink: 0;
       font-size: 13px;
       font-weight: 700;
+      transition: transform 0.25s var(--spring), background 0.2s ease, border-color 0.2s ease;
     }
 
     .check.done {
       background: var(--invert-bg);
       border-color: var(--invert-bg);
       color: var(--invert-text);
+      animation: popCheck 0.32s var(--spring);
+    }
+
+    @keyframes popCheck {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.16); }
+      100% { transform: scale(1); }
     }
 
     .meta {
@@ -186,9 +278,9 @@
     }
 
     .section-title {
-      font-size: 13px;
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--muted);
       margin: 20px 0 10px;
       display: flex;
@@ -196,40 +288,72 @@
       justify-content: space-between;
     }
 
+    /* Glass Bottom Tabbar with Icons */
     .tabbar {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+      left: 14px;
+      right: 14px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      max-width: 452px;
+      margin: 0 auto;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px;
       z-index: 20;
     }
 
     .tab {
-      background: none;
+      background: transparent;
       border: none;
       color: var(--muted);
-      font: 500 12px 'Inter', sans-serif;
+      font: 500 11px 'Inter', sans-serif;
       cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 10px;
+      padding: 8px 4px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.25s ease, background 0.25s ease, transform 0.2s var(--spring);
+    }
+
+    .tab:active {
+      transform: scale(0.92);
+    }
+
+    .tab svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.25s var(--spring);
     }
 
     .tab.active {
       color: var(--text);
+      background: var(--surface-2);
       font-weight: 600;
+    }
+
+    .tab.active svg {
+      transform: translateY(-1px) scale(1.06);
     }
 
     .fab {
       position: fixed;
       right: 20px;
-      bottom: calc(74px + env(safe-area-inset-bottom));
-      width: 52px;
-      height: 52px;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: var(--invert-bg);
       color: var(--invert-text);
@@ -238,31 +362,72 @@
       line-height: 1;
       cursor: pointer;
       z-index: 25;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.32);
+      transition: transform 0.25s var(--spring), opacity 0.2s ease;
+    }
+
+    .fab:active {
+      transform: scale(0.88) rotate(90deg);
     }
 
     .hidden { display: none !important; }
 
+    /* Centered Glossy Glass Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 18px;
       z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .modal {
       width: 100%;
-      max-width: 480px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 24px 24px 0 0;
-      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      max-width: 420px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 22px 20px;
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      box-shadow: var(--glass-shadow);
+      transform: scale(0.9) translateY(14px);
+      transition: transform 0.34s var(--spring), opacity 0.26s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle gloss highlight on top of modal */
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      pointer-events: none;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: scale(1) translateY(0);
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .field label {
@@ -274,28 +439,45 @@
 
     .input, .select {
       width: 100%;
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 11px 12px;
       font: 400 14px 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .day-chips {
+    .input:focus, .select:focus {
+      border-color: var(--text);
+    }
+
+    .day-chips, .diff-grid {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
 
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
     .chip {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--muted);
-      border-radius: 10px;
-      padding: 7px 10px;
+      border-radius: 11px;
+      padding: 8px 11px;
       font-size: 12px;
       cursor: pointer;
+      transition: transform 0.18s var(--spring), background 0.2s ease, color 0.2s ease;
+    }
+
+    .chip:active {
+      transform: scale(0.93);
     }
 
     .chip.selected {
@@ -306,43 +488,75 @@
     }
 
     .icon-btn {
-      background: transparent;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 10px;
+      border-radius: 11px;
       width: 34px;
       height: 34px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.86) rotate(-12deg);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--text);
     }
   </style>
 </head>
 <body>
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-overlay" id="bgOverlay"></div>
+
   <div class="app">
     <div class="row" style="margin-bottom: 16px;">
       <div>
-        <h1 class="cal" style="font-size: 28px;" id="pageTitle">Dziś</h1>
-        <div class="meta" id="accountLabel">Tryb gościa</div>
+        <h1 class="cal" style="font-size: 27px;" id="pageTitle">Dzień 1/90</h1>
+        <div class="meta" id="accountLabel">Sezon 1 · Tryb gościa</div>
       </div>
-      <div class="card" style="padding: 8px 12px; border-radius: 14px;">
-        <span class="cal" style="font-size: 16px;" id="lvlBadge">LVL 1</span>
+      <!-- STREAK badge in top-right (swapped with LVL) -->
+      <div class="card" style="padding: 8px 13px; border-radius: 15px; text-align: center;">
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);">Streak</div>
+        <span class="cal" style="font-size: 16px;" id="streakBadge">0 dni</span>
       </div>
     </div>
 
-    <!-- TODAY VIEW -->
-    <section id="view-today">
+    <!-- TODAY / SEASON VIEW -->
+    <section id="view-today" class="view-section">
       <div class="card">
         <div class="row">
           <div>
             <div style="font-size: 13px; color: var(--muted);">Postęp poziomu</div>
             <div class="cal" style="font-size: 22px; margin-top: 2px;" id="xpLabel">0 / 100 XP</div>
           </div>
+          <!-- LVL inside the progress card (swapped with Streak) -->
           <div style="text-align: right;">
-            <div style="font-size: 13px; color: var(--muted);">Streak</div>
-            <div class="cal" style="font-size: 22px; margin-top: 2px;" id="streakLabel">0 dni</div>
+            <div style="font-size: 13px; color: var(--muted);">Poziom</div>
+            <div class="cal" style="font-size: 22px; margin-top: 2px;" id="lvlLabel">LVL 1</div>
           </div>
         </div>
         <div class="progress-track">
@@ -360,13 +574,12 @@
 
       <div class="section-title">
         <span>Quit Habits</span>
-        <span>Auto-naliczanie</span>
       </div>
       <div id="quitList"></div>
     </section>
 
     <!-- GOALS VIEW -->
-    <section id="view-goals" class="hidden">
+    <section id="view-goals" class="view-section hidden">
       <div class="section-title" style="margin-top: 4px;">
         <span>Twoje cele</span>
         <button class="btn" onclick="openGoalModal()">+ Dodaj cel</button>
@@ -375,23 +588,63 @@
     </section>
 
     <!-- STATS VIEW -->
-    <section id="view-stats" class="hidden">
-      <div class="card" style="display:flex; justify-content:center; padding: 20px;">
-        <svg id="radarSvg" width="280" height="280" viewBox="0 0 280 280"></svg>
+    <section id="view-stats" class="view-section hidden">
+      <div class="card" style="text-align:center; padding: 18px; margin-bottom: 14px;">
+        <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px;">Aktualny stan</div>
+        <div style="display:flex; justify-content:center;">
+          <svg id="radarSvg" width="270" height="270" viewBox="0 0 280 280"></svg>
+        </div>
       </div>
+
+      <div class="card" style="text-align:center; padding: 18px; margin-bottom: 14px;">
+        <div class="row" style="margin-bottom: 8px;">
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);">Pajęczyna celu</div>
+          <button class="btn" style="padding: 6px 10px; font-size: 12px;" onclick="openTargetModal()">Ustaw cel</button>
+        </div>
+        <div style="display:flex; justify-content:center;">
+          <svg id="targetRadarSvg" width="270" height="270" viewBox="0 0 280 280"></svg>
+        </div>
+      </div>
+
       <div class="section-title"><span>Atrybuty</span></div>
       <div id="attrsList"></div>
     </section>
 
     <!-- SETTINGS VIEW -->
-    <section id="view-settings" class="hidden">
+    <section id="view-settings" class="view-section hidden">
       <div class="card" style="margin-bottom: 12px;">
         <div class="row">
           <div>
             <div style="font-weight: 600;">Motyw</div>
-            <div class="meta">Czerń lub biel w stylu Apple</div>
+            <div class="meta">Stonowana czerń lub biel</div>
           </div>
           <button class="btn" id="themeToggleBtn" onclick="toggleTheme()">Jasny</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 12px;">
+        <div style="font-weight: 600; margin-bottom: 6px;">Tło aplikacji</div>
+        <div class="meta" style="margin-bottom: 10px;">Ustaw własny obrazek (np. szachy You vs You) z pliku lub linku.</div>
+        <div class="row" style="margin-bottom: 8px;">
+          <label class="btn" style="flex:1; text-align:center;">
+            Wybierz plik
+            <input type="file" accept="image/*" style="display:none;" onchange="handleBgUpload(event)" />
+          </label>
+          <button class="btn btn-danger" onclick="clearBg()">Usuń tło</button>
+        </div>
+        <div class="row">
+          <input class="input" id="bgUrlInput" placeholder="lub wklej URL obrazka..." />
+          <button class="btn" onclick="applyBgUrl()">Ustaw</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 12px;">
+        <div style="font-weight: 600; margin-bottom: 6px;">Sezon</div>
+        <div class="meta" style="margin-bottom: 10px;">Ustaw dzień startu i długość sezonu (np. 90 dni).</div>
+        <div class="row">
+          <input class="input" type="number" id="seasonLengthInput" min="7" max="365" value="90" style="width:110px;" />
+          <button class="btn" style="flex:1;" onclick="saveSeasonLength()">Zapisz długość</button>
+          <button class="btn btn-danger" onclick="resetSeason()">Od dnia 1</button>
         </div>
       </div>
 
@@ -416,19 +669,34 @@
 
   <button class="fab" id="fabBtn" onclick="openHabitModal()">+</button>
 
+  <!-- ICON NAVIGATION BAR -->
   <nav class="tabbar">
-    <button class="tab active" data-tab="today" onclick="switchTab('today')">Dziś</button>
-    <button class="tab" data-tab="goals" onclick="switchTab('goals')">Cele</button>
-    <button class="tab" data-tab="stats" onclick="switchTab('stats')">Statystyki</button>
-    <button class="tab" data-tab="settings" onclick="switchTab('settings')">Ustawienia</button>
+    <button class="tab active" data-tab="today" onclick="switchTab('today')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Sezon</span>
+    </button>
+    <button class="tab" data-tab="goals" onclick="switchTab('goals')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+      <span>Cele</span>
+    </button>
+    <button class="tab" data-tab="stats" onclick="switchTab('stats')">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><polygon points="12 7 16.5 9.5 16.5 14.5 12 17 7.5 14.5 7.5 9.5 12 7"/></svg>
+      <span>Staty</span>
+    </button>
+    <button class="tab" data-tab="settings" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.31.13.65.2 1 .2H21a2 2 0 1 1 0 4h-.09c-.66 0-1.26.39-1.51 1z"/></svg>
+      <span>Opcje</span>
+    </button>
   </nav>
 
-  <!-- HABIT MODAL -->
-  <div class="modal-backdrop hidden" id="habitModal">
+  <!-- HABIT MODAL (CENTERED + GLOSS) -->
+  <div class="modal-backdrop" id="habitModal" onclick="backdropClose(event, 'habitModal')">
     <div class="modal">
       <div class="row" style="margin-bottom: 14px;">
         <h2 class="cal" style="font-size: 22px;" id="habitModalTitle">Nowy nawyk</h2>
-        <button class="icon-btn" onclick="closeHabitModal()">✕</button>
+        <button class="icon-btn" onclick="closeModal('habitModal')">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="field">
         <label>Typ</label>
@@ -453,8 +721,8 @@
         </select>
       </div>
       <div class="field">
-        <label id="hXpLabel">XP za wykonanie</label>
-        <input class="input" type="number" id="hXp" value="15" min="1" />
+        <label id="hDiffLabel">Poziom trudności</label>
+        <div class="diff-grid" id="hDiffGrid"></div>
       </div>
       <div class="field" id="hDaysField">
         <label>Dni tygodnia</label>
@@ -467,12 +735,14 @@
     </div>
   </div>
 
-  <!-- GOAL MODAL -->
-  <div class="modal-backdrop hidden" id="goalModal">
+  <!-- GOAL MODAL (CENTERED + GLOSS) -->
+  <div class="modal-backdrop" id="goalModal" onclick="backdropClose(event, 'goalModal')">
     <div class="modal">
       <div class="row" style="margin-bottom: 14px;">
         <h2 class="cal" style="font-size: 22px;">Nowy cel</h2>
-        <button class="icon-btn" onclick="closeGoalModal()">✕</button>
+        <button class="icon-btn" onclick="closeModal('goalModal')">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="field">
         <label>Nazwa celu</label>
@@ -490,41 +760,75 @@
         </select>
       </div>
       <div class="field">
-        <label>XP po osiągnięciu</label>
-        <input class="input" type="number" id="gXp" value="50" min="5" />
+        <label>Trudność celu</label>
+        <div class="diff-grid" id="gDiffGrid"></div>
       </div>
-      <button class="btn btn-primary" style="width:100%; margin-top: 8px;" onclick="saveGoal()">Dodaj cel</button>
+      <button class="btn btn-primary" style="width:100%; margin-top: 10px;" onclick="saveGoal()">Dodaj cel</button>
+    </div>
+  </div>
+
+  <!-- TARGET RADAR MODAL -->
+  <div class="modal-backdrop" id="targetModal" onclick="backdropClose(event, 'targetModal')">
+    <div class="modal">
+      <div class="row" style="margin-bottom: 14px;">
+        <h2 class="cal" style="font-size: 22px;">Cel atrybutów</h2>
+        <button class="icon-btn" onclick="closeModal('targetModal')">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="targetSliders"></div>
+      <button class="btn btn-primary" style="width:100%; margin-top: 12px;" onclick="saveTargetAttrs()">Zapisz cel</button>
     </div>
   </div>
 
   <script>
-    const STORE_KEY = 'si_rpg_pwa_v1';
+    const STORE_KEY = 'scutum_rpg_v2';
     const DAYS = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'];
     const ATTRS = ['Praca', 'Siła', 'Inteligencja', 'Dyscyplina', 'Kreatywność', 'Cele'];
+
+    const DIFFICULTIES = [
+      { id: 'easy', label: 'Łatwy', xp: 10, quitXp: 5, goalXp: 30 },
+      { id: 'medium', label: 'Średni', xp: 20, quitXp: 10, goalXp: 60 },
+      { id: 'hard', label: 'Trudny', xp: 35, quitXp: 20, goalXp: 100 },
+      { id: 'extreme', label: 'Ekstremalny', xp: 50, quitXp: 30, goalXp: 150 }
+    ];
 
     const defaultState = {
       theme: 'dark',
       account: '',
       totalXp: 0,
+      seasonStart: Date.now(),
+      seasonLength: 90,
+      bgImage: '',
       selectedDay: (new Date().getDay() + 6) % 7,
+      targetAttrs: { Praca: 200, Siła: 200, Inteligencja: 200, Dyscyplina: 200, Kreatywność: 150, Cele: 200 },
       habits: [
-        { id: '1', type: 'build', name: 'Trening siłowy', attr: 'Siła', xp: 20, days: [0,2,4], doneDates: {} },
-        { id: '2', type: 'build', name: 'Głęboka praca 60 min', attr: 'Praca', xp: 25, days: [0,1,2,3,4], doneDates: {} },
-        { id: '3', type: 'quit', name: 'Doomscrolling', attr: 'Dyscyplina', xp: 10, startDate: Date.now() - 3 * 86400000, lastPenalty: 0 }
+        { id: '1', type: 'build', name: 'Trening siłowy', attr: 'Siła', difficulty: 'hard', xp: 35, days: [0,2,4], doneDates: {} },
+        { id: '2', type: 'build', name: 'Głęboka praca 60 min', attr: 'Praca', difficulty: 'medium', xp: 20, days: [0,1,2,3,4], doneDates: {} },
+        { id: '3', type: 'quit', name: 'Doomscrolling', attr: 'Dyscyplina', difficulty: 'medium', xp: 10, startDate: Date.now() - 3 * 86400000 }
       ],
       goals: [
-        { id: 'g1', name: 'Utrzymać 7 dni bez wpadek', attr: 'Cele', xp: 50, done: false }
+        { id: 'g1', name: 'Utrzymać 7 dni bez wpadek', attr: 'Cele', difficulty: 'medium', xp: 60, done: false }
       ]
     };
 
     let state = loadState();
     let editingHabitId = null;
     let modalDays = [0,1,2,3,4,5,6];
+    let modalDiff = 'medium';
+    let goalDiff = 'medium';
+    let currentTab = 'today';
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          targetAttrs: { ...defaultState.targetAttrs, ...(parsed.targetAttrs || {}) }
+        };
       } catch {
         return structuredClone(defaultState);
       }
@@ -536,6 +840,12 @@
 
     function todayKey() {
       return new Date().toISOString().slice(0, 10);
+    }
+
+    function getSeasonDay() {
+      const start = state.seasonStart || Date.now();
+      const diff = Math.floor((Date.now() - start) / 86400000) + 1;
+      return Math.max(1, Math.min(state.seasonLength || 90, diff));
     }
 
     function getQuitStats(h) {
@@ -552,6 +862,14 @@
         quitXp += getQuitStats(h).earnedXp;
       });
       return Math.max(0, state.totalXp + quitXp);
+    }
+
+    function computeStreak() {
+      const q = state.habits.filter(h => h.type === 'quit');
+      const maxQuit = q.length ? Math.max(...q.map(h => getQuitStats(h).days)) : 0;
+      const tKey = todayKey();
+      const anyToday = state.habits.some(h => h.type === 'build' && h.doneDates && h.doneDates[tKey]);
+      return Math.max(maxQuit, anyToday ? 1 : 0);
     }
 
     function computeAttrScores() {
@@ -571,34 +889,108 @@
       return scores;
     }
 
-    function applyTheme() {
+    function applyThemeAndBg() {
       document.documentElement.classList.toggle('light', state.theme === 'light');
       document.getElementById('themeToggleBtn').textContent = state.theme === 'light' ? 'Ciemny' : 'Jasny';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', state.theme === 'light' ? '#ffffff' : '#000000');
+      if (meta) meta.setAttribute('content', state.theme === 'light' ? '#f2f2f4' : '#111113');
+
+      const bgLayer = document.getElementById('bgLayer');
+      if (state.bgImage) {
+        bgLayer.style.backgroundImage = `url("${state.bgImage}")`;
+        bgLayer.style.opacity = '1';
+      } else {
+        bgLayer.style.backgroundImage = 'none';
+        bgLayer.style.opacity = '0';
+      }
     }
 
     function toggleTheme() {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       saveState();
-      applyTheme();
-      renderRadar();
+      applyThemeAndBg();
+      renderRadars();
+    }
+
+    function handleBgUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.bgImage = reader.result;
+        saveState();
+        applyThemeAndBg();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyBgUrl() {
+      const url = document.getElementById('bgUrlInput').value.trim();
+      if (!url) return;
+      state.bgImage = url;
+      saveState();
+      applyThemeAndBg();
+    }
+
+    function clearBg() {
+      state.bgImage = '';
+      document.getElementById('bgUrlInput').value = '';
+      saveState();
+      applyThemeAndBg();
+    }
+
+    function saveSeasonLength() {
+      const len = Math.max(7, Math.min(365, parseInt(document.getElementById('seasonLengthInput').value || '90', 10)));
+      state.seasonLength = len;
+      saveState();
+      render();
+    }
+
+    function resetSeason() {
+      if (!confirm('Zacząć sezon od dnia 1?')) return;
+      state.seasonStart = Date.now();
+      saveState();
+      render();
     }
 
     function switchTab(tab) {
+      currentTab = tab;
       document.querySelectorAll('section[id^="view-"]').forEach(el => el.classList.add('hidden'));
-      document.getElementById('view-' + tab).classList.remove('hidden');
+      const target = document.getElementById('view-' + tab);
+      target.classList.remove('hidden');
+      target.style.animation = 'none';
+      target.offsetHeight; // reflow
+      target.style.animation = '';
+
       document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      const titles = { today: 'Dziś', goals: 'Cele', stats: 'Statystyki', settings: 'Ustawienia' };
-      document.getElementById('pageTitle').textContent = titles[tab];
       document.getElementById('fabBtn').classList.toggle('hidden', tab !== 'today');
-      if (tab === 'stats') renderRadar();
+      updateHeaderTitle();
+      if (tab === 'stats') renderRadars();
+    }
+
+    function updateHeaderTitle() {
+      const sDay = getSeasonDay();
+      const sLen = state.seasonLength || 90;
+      const titles = {
+        today: `Dzień ${sDay}/${sLen}`,
+        goals: 'Cele',
+        stats: 'Statystyki',
+        settings: 'Ustawienia'
+      };
+      document.getElementById('pageTitle').textContent = titles[currentTab] || `Dzień ${sDay}/${sLen}`;
+    }
+
+    function diffLabelOf(h) {
+      const found = DIFFICULTIES.find(d => d.id === h.difficulty);
+      return found ? found.label : 'Średni';
     }
 
     function render() {
-      applyTheme();
-      document.getElementById('accountLabel').textContent = state.account ? state.account : 'Tryb gościa';
+      applyThemeAndBg();
+      updateHeaderTitle();
+      document.getElementById('accountLabel').textContent = state.account ? `Sezon 1 · ${state.account}` : 'Sezon 1 · Tryb gościa';
       document.getElementById('accountNameInput').value = state.account || '';
+      document.getElementById('seasonLengthInput').value = state.seasonLength || 90;
       document.getElementById('accountStatus').textContent = state.account
         ? `Zalogowano lokalnie jako ${state.account}.`
         : 'Dane zapisują się lokalnie na urządzeniu.';
@@ -606,13 +998,13 @@
       const xp = computeTotalXp();
       const lvl = Math.floor(xp / 100) + 1;
       const inLvl = xp % 100;
-      document.getElementById('lvlBadge').textContent = `LVL ${lvl}`;
+      document.getElementById('streakBadge').textContent = `${computeStreak()} dni`;
+      document.getElementById('lvlLabel').textContent = `LVL ${lvl}`;
       document.getElementById('xpLabel').textContent = `${inLvl} / 100 XP`;
       document.getElementById('xpFill').style.width = `${inLvl}%`;
 
       // Days bar
-      const daysBar = document.getElementById('daysBar');
-      daysBar.innerHTML = DAYS.map((d, i) =>
+      document.getElementById('daysBar').innerHTML = DAYS.map((d, i) =>
         `<button class="day-pill ${state.selectedDay === i ? 'active' : ''}" onclick="selectDay(${i})">${d}</button>`
       ).join('');
 
@@ -621,21 +1013,22 @@
       const buildHabits = state.habits.filter(h => h.type === 'build' && h.days.includes(state.selectedDay));
       const doneCount = buildHabits.filter(h => h.doneDates && h.doneDates[tKey]).length;
       document.getElementById('todayCount').textContent = `${doneCount}/${buildHabits.length}`;
-      document.getElementById('streakLabel').textContent = `${doneCount > 0 ? doneCount : 0} dziś`;
 
       document.getElementById('habitsList').innerHTML = buildHabits.length
-        ? buildHabits.map(h => {
+        ? buildHabits.map((h, idx) => {
             const done = !!(h.doneDates && h.doneDates[tKey]);
             return `
-              <div class="habit-item">
-                <div style="display:flex; align-items:center; gap:12px; flex:1;" onclick="toggleHabit('${h.id}')">
+              <div class="habit-item" style="animation-delay:${idx * 35}ms;">
+                <div style="display:flex; align-items:center; gap:12px; flex:1; cursor:pointer;" onclick="toggleHabit('${h.id}')">
                   <div class="check ${done ? 'done' : ''}">${done ? '✓' : ''}</div>
                   <div>
                     <div style="font-weight:600; ${done ? 'text-decoration:line-through; color:var(--muted);' : ''}">${h.name}</div>
-                    <div class="meta">${h.attr} · +${h.xp} XP</div>
+                    <div class="meta">${h.attr} · ${diffLabelOf(h)} · +${h.xp} XP</div>
                   </div>
                 </div>
-                <button class="icon-btn" onclick="openHabitModal('${h.id}')" title="Edytuj">✎</button>
+                <button class="icon-btn" onclick="openHabitModal('${h.id}')" title="Edytuj">
+                  <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
               </div>
             `;
           }).join('')
@@ -644,17 +1037,19 @@
       // Quit habits
       const quitHabits = state.habits.filter(h => h.type === 'quit');
       document.getElementById('quitList').innerHTML = quitHabits.length
-        ? quitHabits.map(h => {
+        ? quitHabits.map((h, idx) => {
             const st = getQuitStats(h);
             return `
-              <div class="habit-item">
+              <div class="habit-item" style="animation-delay:${idx * 40}ms;">
                 <div style="flex:1;">
                   <div style="font-weight:600;">${h.name}</div>
-                  <div class="meta">${st.days} dni, ${st.hours} godz. · ${h.attr} · +${st.earnedXp} XP (${h.xp}/dzień)</div>
+                  <div class="meta">${st.days} dni, ${st.hours} godz. · ${h.attr} · +${st.earnedXp} XP (${diffLabelOf(h)})</div>
                 </div>
-                <div style="display:flex; gap:6px;">
-                  <button class="btn btn-danger" style="padding:7px 10px; font-size:12px;" onclick="relapseHabit('${h.id}')">Wpadka</button>
-                  <button class="icon-btn" onclick="openHabitModal('${h.id}')" title="Edytuj">✎</button>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <button class="btn btn-danger" style="padding:7px 11px; font-size:12px;" onclick="relapseHabit('${h.id}')">Wpadka</button>
+                  <button class="icon-btn" onclick="openHabitModal('${h.id}')" title="Edytuj">
+                    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </button>
                 </div>
               </div>
             `;
@@ -663,16 +1058,18 @@
 
       // Goals
       document.getElementById('goalsList').innerHTML = state.goals.length
-        ? state.goals.map(g => `
-            <div class="habit-item">
-              <div style="display:flex; align-items:center; gap:12px; flex:1;" onclick="toggleGoal('${g.id}')">
+        ? state.goals.map((g, idx) => `
+            <div class="habit-item" style="animation-delay:${idx * 35}ms;">
+              <div style="display:flex; align-items:center; gap:12px; flex:1; cursor:pointer;" onclick="toggleGoal('${g.id}')">
                 <div class="check ${g.done ? 'done' : ''}">${g.done ? '✓' : ''}</div>
                 <div>
                   <div style="font-weight:600; ${g.done ? 'text-decoration:line-through; color:var(--muted);' : ''}">${g.name}</div>
-                  <div class="meta">${g.attr} · +${g.xp} XP</div>
+                  <div class="meta">${g.attr} · ${diffLabelOf(g)} · +${g.xp} XP</div>
                 </div>
               </div>
-              <button class="icon-btn" onclick="deleteGoal('${g.id}')" title="Usuń">✕</button>
+              <button class="icon-btn" onclick="deleteGoal('${g.id}')" title="Usuń">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
             </div>
           `).join('')
         : `<div class="card meta">Brak celów. Dodaj pierwszy cel powyżej.</div>`;
@@ -681,24 +1078,26 @@
       const scores = computeAttrScores();
       document.getElementById('attrsList').innerHTML = ATTRS.map(a => `
         <div class="habit-item">
-          <div style="font-weight:600;">${a}</div>
+          <div>
+            <div style="font-weight:600;">${a}</div>
+            <div class="meta">Cel: ${state.targetAttrs[a] || 100} XP</div>
+          </div>
           <div class="cal" style="font-size:16px;">${scores[a] || 0} XP</div>
         </div>
       `).join('');
 
-      renderRadar();
+      renderRadars();
     }
 
-    function renderRadar() {
-      const svg = document.getElementById('radarSvg');
+    function drawRadar(svgId, valuesObj, maxScale, isDashed = false) {
+      const svg = document.getElementById(svgId);
       if (!svg) return;
-      const cx = 140, cy = 140, r = 95;
-      const scores = computeAttrScores();
-      const maxVal = Math.max(100, ...Object.values(scores));
-      const strokeGrid = state.theme === 'light' ? '#d1d1d6' : '#2c2c2e';
-      const strokeMain = state.theme === 'light' ? '#000000' : '#ffffff';
-      const fillMain = state.theme === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.14)';
-      const textCol = state.theme === 'light' ? '#000000' : '#ffffff';
+      const cx = 140, cy = 140, r = 92;
+      const styles = getComputedStyle(document.documentElement);
+      const strokeGrid = styles.getPropertyValue('--radar-grid').trim();
+      const strokeMain = isDashed ? styles.getPropertyValue('--radar-target').trim() : styles.getPropertyValue('--radar-current').trim();
+      const fillMain = isDashed ? styles.getPropertyValue('--radar-target-fill').trim() : styles.getPropertyValue('--radar-current-fill').trim();
+      const textCol = styles.getPropertyValue('--text').trim();
 
       let html = '';
       [0.25, 0.5, 0.75, 1].forEach(level => {
@@ -711,18 +1110,25 @@
 
       const dataPts = ATTRS.map((a, i) => {
         const ang = (Math.PI * 2 / ATTRS.length) * i - Math.PI / 2;
-        const val = Math.max(0.08, (scores[a] || 0) / maxVal);
+        const val = Math.max(0.08, Math.min(1, (valuesObj[a] || 0) / maxScale));
         const x = cx + Math.cos(ang) * r * val;
         const y = cy + Math.sin(ang) * r * val;
-        const lx = cx + Math.cos(ang) * (r + 24);
-        const ly = cy + Math.sin(ang) * (r + 24);
+        const lx = cx + Math.cos(ang) * (r + 25);
+        const ly = cy + Math.sin(ang) * (r + 25);
         html += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(ang)*r}" y2="${cy + Math.sin(ang)*r}" stroke="${strokeGrid}" stroke-width="1"/>`;
         html += `<text x="${lx}" y="${ly}" fill="${textCol}" font-size="11" font-family="Inter, sans-serif" text-anchor="middle" dominant-baseline="middle">${a}</text>`;
         return `${x},${y}`;
       }).join(' ');
 
-      html += `<polygon points="${dataPts}" fill="${fillMain}" stroke="${strokeMain}" stroke-width="2"/>`;
+      html += `<polygon points="${dataPts}" fill="${fillMain}" stroke="${strokeMain}" stroke-width="2" ${isDashed ? 'stroke-dasharray="6 4"' : ''}/>`;
       svg.innerHTML = html;
+    }
+
+    function renderRadars() {
+      const scores = computeAttrScores();
+      const maxScale = Math.max(100, ...Object.values(scores), ...Object.values(state.targetAttrs));
+      drawRadar('radarSvg', scores, maxScale, false);
+      drawRadar('targetRadarSvg', state.targetAttrs, maxScale, true);
     }
 
     function selectDay(i) {
@@ -759,30 +1165,63 @@
       render();
     }
 
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function renderDiffGrid() {
+      const isQuit = document.getElementById('hType').value === 'quit';
+      document.getElementById('hDiffGrid').innerHTML = DIFFICULTIES.map(d => {
+        const xpVal = isQuit ? d.quitXp : d.xp;
+        const unit = isQuit ? 'XP/dzień' : 'XP';
+        return `<button type="button" class="chip ${modalDiff === d.id ? 'selected' : ''}" onclick="selectDiff('${d.id}')">${d.label} · ${xpVal} ${unit}</button>`;
+      }).join('');
+    }
+
+    function selectDiff(id) {
+      modalDiff = id;
+      renderDiffGrid();
+    }
+
+    function renderGoalDiffGrid() {
+      document.getElementById('gDiffGrid').innerHTML = DIFFICULTIES.map(d =>
+        `<button type="button" class="chip ${goalDiff === d.id ? 'selected' : ''}" onclick="selectGoalDiff('${d.id}')">${d.label} · ${d.goalXp} XP</button>`
+      ).join('');
+    }
+
+    function selectGoalDiff(id) {
+      goalDiff = id;
+      renderGoalDiffGrid();
+    }
+
     function openHabitModal(id = null) {
       editingHabitId = id;
-      const modal = document.getElementById('habitModal');
       const h = id ? state.habits.find(x => x.id === id) : null;
       document.getElementById('habitModalTitle').textContent = h ? 'Edytuj nawyk' : 'Nowy nawyk';
       document.getElementById('hType').value = h ? h.type : 'build';
       document.getElementById('hName').value = h ? h.name : '';
       document.getElementById('hAttr').value = h ? h.attr : 'Praca';
-      document.getElementById('hXp').value = h ? h.xp : 15;
+      modalDiff = h && h.difficulty ? h.difficulty : 'medium';
       modalDays = h && h.days ? [...h.days] : [0,1,2,3,4,5,6];
       document.getElementById('hDeleteBtn').classList.toggle('hidden', !h);
       toggleHabitTypeUI();
       renderDayChips();
-      modal.classList.remove('hidden');
-    }
-
-    function closeHabitModal() {
-      document.getElementById('habitModal').classList.add('hidden');
+      openModal('habitModal');
     }
 
     function toggleHabitTypeUI() {
       const isQuit = document.getElementById('hType').value === 'quit';
       document.getElementById('hDaysField').classList.toggle('hidden', isQuit);
-      document.getElementById('hXpLabel').textContent = isQuit ? 'XP za każdy dzień' : 'XP za wykonanie';
+      document.getElementById('hDiffLabel').textContent = isQuit ? 'Trudność rzucenia' : 'Poziom trudności';
+      renderDiffGrid();
     }
 
     function renderDayChips() {
@@ -801,30 +1240,28 @@
       const type = document.getElementById('hType').value;
       const name = document.getElementById('hName').value.trim();
       const attr = document.getElementById('hAttr').value;
-      const xp = Math.max(1, parseInt(document.getElementById('hXp').value || '10', 10));
       if (!name) return;
+      const dObj = DIFFICULTIES.find(d => d.id === modalDiff) || DIFFICULTIES[1];
+      const xp = type === 'quit' ? dObj.quitXp : dObj.xp;
 
       if (editingHabitId) {
         const h = state.habits.find(x => x.id === editingHabitId);
         if (h) {
-          h.type = type; h.name = name; h.attr = attr; h.xp = xp;
+          h.type = type; h.name = name; h.attr = attr; h.difficulty = modalDiff; h.xp = xp;
           if (type === 'build') h.days = modalDays.length ? modalDays : [0,1,2,3,4,5,6];
           if (type === 'quit' && !h.startDate) h.startDate = Date.now();
         }
       } else {
         state.habits.push({
           id: String(Date.now()),
-          type,
-          name,
-          attr,
-          xp,
+          type, name, attr, difficulty: modalDiff, xp,
           days: type === 'build' ? (modalDays.length ? modalDays : [0,1,2,3,4,5,6]) : [],
           doneDates: {},
           startDate: Date.now()
         });
       }
       saveState();
-      closeHabitModal();
+      closeModal('habitModal');
       render();
     }
 
@@ -832,28 +1269,25 @@
       if (!editingHabitId) return;
       state.habits = state.habits.filter(x => x.id !== editingHabitId);
       saveState();
-      closeHabitModal();
+      closeModal('habitModal');
       render();
     }
 
     function openGoalModal() {
       document.getElementById('gName').value = '';
-      document.getElementById('gXp').value = '50';
-      document.getElementById('goalModal').classList.remove('hidden');
-    }
-
-    function closeGoalModal() {
-      document.getElementById('goalModal').classList.add('hidden');
+      goalDiff = 'medium';
+      renderGoalDiffGrid();
+      openModal('goalModal');
     }
 
     function saveGoal() {
       const name = document.getElementById('gName').value.trim();
       const attr = document.getElementById('gAttr').value;
-      const xp = Math.max(5, parseInt(document.getElementById('gXp').value || '50', 10));
       if (!name) return;
-      state.goals.push({ id: 'g' + Date.now(), name, attr, xp, done: false });
+      const dObj = DIFFICULTIES.find(d => d.id === goalDiff) || DIFFICULTIES[1];
+      state.goals.push({ id: 'g' + Date.now(), name, attr, difficulty: goalDiff, xp: dObj.goalXp, done: false });
       saveState();
-      closeGoalModal();
+      closeModal('goalModal');
       render();
     }
 
@@ -872,6 +1306,27 @@
       render();
     }
 
+    function openTargetModal() {
+      document.getElementById('targetSliders').innerHTML = ATTRS.map(a => `
+        <div class="slider-row">
+          <div style="width:92px; font-size:13px;">${a}</div>
+          <input type="range" min="50" max="500" step="25" value="${state.targetAttrs[a] || 150}" id="slider-${a}" oninput="document.getElementById('sval-${a}').textContent = this.value + ' XP'">
+          <div style="width:54px; text-align:right; font-size:12px; color:var(--muted);" id="sval-${a}">${state.targetAttrs[a] || 150} XP</div>
+        </div>
+      `).join('');
+      openModal('targetModal');
+    }
+
+    function saveTargetAttrs() {
+      ATTRS.forEach(a => {
+        const el = document.getElementById('slider-' + a);
+        if (el) state.targetAttrs[a] = parseInt(el.value, 10);
+      });
+      saveState();
+      closeModal('targetModal');
+      render();
+    }
+
     function saveAccount() {
       state.account = document.getElementById('accountNameInput').value.trim();
       saveState();
@@ -882,7 +1337,7 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'si-rpg-backup.json';
+      a.download = 'scutum-backup.json';
       a.click();
     }
 

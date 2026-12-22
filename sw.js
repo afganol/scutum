@@ -1,4 +1,4 @@
-const CACHE_NAME = 'si-rpg-v1';
+const CACHE_NAME = 'scutum-rpg-v2';
 const ASSETS = [
   './',
   './index.html',

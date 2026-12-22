@@ -1,11 +1,11 @@
 {
-  "name": "Self-Improvement RPG",
-  "short_name": "SI RPG",
-  "description": "Minimalistyczna aplikacja self-improvement w stylu Apple z systemem XP, poziomów, streaku i Quit Habits.",
+  "name": "Scutum — Self-Improvement RPG",
+  "short_name": "Scutum",
+  "description": "Minimalistyczna aplikacja self-improvement RPG w stylu Apple z sezonami, wykresem pajęczynowym celu i Quit Habits.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#111113",
+  "theme_color": "#111113",
   "orientation": "portrait",
   "icons": [
     {
