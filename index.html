@@ -90,7 +90,7 @@
 
     h1, h2, h3, .cal {
       font-family: 'Cal Sans', 'Inter', sans-serif;
-      letter-spacing: 0.018em;
+      letter-spacing: 0.022em;
       margin: 0;
     }
 
@@ -115,10 +115,28 @@
     .btn-danger { color: var(--danger); border-color: rgba(255, 69, 58, 0.30); background: var(--danger-soft); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
 
-    .progress-track { width: 100%; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 12px; }
-    .progress-fill { height: 100%; background: var(--text); border-radius: 999px; transition: width 0.55s var(--spring); }
+    /* Apple-style Level & Rank Ring */
+    .level-ring-card {
+      display: flex; align-items: center; gap: 18px; padding: 18px;
+    }
+    .ring-wrap {
+      position: relative; width: 92px; height: 92px; flex-shrink: 0;
+    }
+    .ring-wrap svg { width: 92px; height: 92px; transform: rotate(-90deg); }
+    .ring-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .ring-lvl { font-size: 20px; line-height: 1; }
+    .ring-sub { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
+    .rank-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); margin-bottom: 6px;
+    }
+    .rank-dot { width: 8px; height: 8px; border-radius: 50%; }
 
-    /* Streak badge: static subtle neon glow, NO pulsing scale/rotation animation */
+    /* Static subtle neon streak badge */
     .streak-badge {
       padding: 8px 13px; border-radius: 16px; text-align: center; position: relative; overflow: hidden;
     }
@@ -126,11 +144,9 @@
       border-color: rgba(255, 159, 10, 0.50);
       box-shadow: 0 0 14px rgba(255, 159, 10, 0.22);
     }
-    .flame-wrap {
-      display: inline-flex; align-items: center; gap: 5px;
-    }
+    .flame-wrap { display: inline-flex; align-items: center; gap: 5px; }
 
-    /* Compact calendar strip for current + previous days */
+    /* Compact calendar strip */
     .cal-strip {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 14px 0;
     }
@@ -173,9 +189,16 @@
     }
 
     .pill {
-      display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); margin-top: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); margin-top: 6px; margin-right: 4px;
     }
+    .attr-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); margin-right: 4px; margin-top: 4px;
+    }
+    .attr-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
     .tabbar {
       position: fixed; left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom));
@@ -231,11 +254,12 @@
     }
     .textarea { min-height: 76px; resize: vertical; }
 
-    .diff-grid, .day-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .diff-grid, .day-chips, .attr-chips { display: flex; gap: 6px; flex-wrap: wrap; }
     .diff-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .chip {
       border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
       border-radius: 11px; padding: 8px 11px; font-size: 12px; letter-spacing: 0.02em; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
     }
     .chip.selected { background: var(--invert-bg); color: var(--invert-text); border-color: var(--invert-bg); font-weight: 600; }
 
@@ -245,15 +269,13 @@
       display: inline-flex; align-items: center; justify-content: center;
     }
 
-    /* Thumb-friendly stepper buttons for target attributes */
+    /* Thumb-friendly stepper buttons */
     .stepper-row {
       display: flex; align-items: center; justify-content: space-between;
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 16px; padding: 10px 12px; margin-bottom: 10px;
     }
-    .stepper-controls {
-      display: flex; align-items: center; gap: 10px;
-    }
+    .stepper-controls { display: flex; align-items: center; gap: 10px; }
     .step-btn {
       width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); font-size: 20px; font-weight: 600;
@@ -261,14 +283,16 @@
       transition: transform 0.12s var(--spring);
     }
     .step-btn:active { transform: scale(0.90); }
-    .step-val {
-      min-width: 68px; text-align: center; font-weight: 600; font-size: 14px;
+    .step-val { min-width: 68px; text-align: center; font-weight: 600; font-size: 14px; }
+
+    /* Attribute progress bar in Stats */
+    .attr-bar-track {
+      width: 100%; height: 5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px;
     }
+    .attr-bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s var(--spring); }
 
     /* Settings accordion / FAQ */
-    details.faq-item {
-      border-bottom: 1px solid var(--border); padding: 10px 0;
-    }
+    details.faq-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
     details.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
     details.faq-item summary {
       font-weight: 500; font-size: 13px; cursor: pointer; list-style: none;
@@ -276,13 +300,10 @@
     }
     details.faq-item summary::after { content: '+'; color: var(--muted); font-size: 16px; }
     details.faq-item[open] summary::after { content: '−'; }
-    details.faq-item p {
-      font-size: 12px; color: var(--muted); margin: 6px 0 0; line-height: 1.45;
-    }
+    details.faq-item p { font-size: 12px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
 
     .radar-legend { display: flex; justify-content: center; gap: 16px; font-size: 11px; color: var(--muted); margin-top: 6px; }
     .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
-
     .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   </style>
 </head>
@@ -309,19 +330,25 @@
 
     <!-- SEASON / TODAY VIEW -->
     <section id="view-today" class="view-section">
-      <div class="card">
-        <div class="row">
-          <div>
-            <div style="font-size: 13px; color: var(--muted);" id="lblLevelProgress">Postęp poziomu</div>
-            <div class="cal" style="font-size: 22px; margin-top: 2px;" id="xpLabel">0 / 100 XP</div>
-          </div>
-          <div style="text-align: right;">
-            <div style="font-size: 13px; color: var(--muted);" id="lblLevel">Poziom</div>
-            <div class="cal" style="font-size: 22px; margin-top: 2px;" id="lvlLabel">LVL 1</div>
+      <!-- Apple-style Level & Rank Ring -->
+      <div class="card level-ring-card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 92 92">
+            <circle cx="46" cy="46" r="39" fill="none" stroke="var(--surface-2)" stroke-width="8"/>
+            <circle id="ringProgress" cx="46" cy="46" r="39" fill="none" stroke="#cd7f32" stroke-width="8" stroke-linecap="round" stroke-dasharray="245.04" stroke-dashoffset="245.04" style="transition: stroke-dashoffset 0.6s cubic-bezier(0.22,1,0.36,1), stroke 0.4s ease;"/>
+          </svg>
+          <div class="ring-center">
+            <div class="cal ring-lvl" id="ringLvl">1</div>
+            <div class="ring-sub">LVL</div>
           </div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="xpFill" style="width: 0%;"></div>
+        <div style="flex:1; min-width:0;">
+          <div class="rank-pill" id="rankPill">
+            <span class="rank-dot" id="rankDot"></span>
+            <span id="rankName">Brąz</span>
+          </div>
+          <div class="cal" style="font-size: 20px;" id="xpLabel">0 / 100 XP</div>
+          <div class="meta" id="xpMeta">Łącznie: 0 XP · Cele: 0 XP</div>
         </div>
       </div>
 
@@ -332,6 +359,12 @@
         <span id="todayCount">0/0</span>
       </div>
       <div id="habitsList"></div>
+
+      <div class="section-title">
+        <span id="lblProductive">Coś produktywnego</span>
+        <button class="btn btn-sm" id="btnAddProd" onclick="openProdModal()">+ Dodaj</button>
+      </div>
+      <div id="prodList"></div>
 
       <div class="section-title">
         <span id="lblQuitHabits">Quit Habits</span>
@@ -374,7 +407,7 @@
       <div id="attrsList"></div>
     </section>
 
-    <!-- SETTINGS VIEW (GROUPED INTO SECTIONS) -->
+    <!-- SETTINGS VIEW -->
     <section id="view-settings" class="view-section hidden">
       <div class="section-title" style="margin-top: 4px;"><span id="secAppearance">Wygląd i język</span></div>
       <div class="card" style="margin-bottom: 12px;">
@@ -469,8 +502,8 @@
         <input class="input" id="hName" placeholder="np. Czytanie 20 min / Doomscrolling" />
       </div>
       <div class="field" id="hAttrField">
-        <label id="lblHAttr">Atrybut</label>
-        <select class="select" id="hAttr"></select>
+        <label id="lblHAttr">Atrybuty (wybierz max 2)</label>
+        <div class="attr-chips" id="hAttrChips"></div>
       </div>
       <div class="field">
         <label id="hDiffLabel">Poziom trudności</label>
@@ -484,6 +517,29 @@
         <button class="btn btn-danger hidden" id="hDeleteBtn" onclick="deleteEditingHabit()">Usuń</button>
         <button class="btn btn-primary" style="flex:1;" id="btnSaveHabit" onclick="saveHabit()">Zapisz</button>
       </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTIVE LOG MODAL -->
+  <div class="modal-backdrop" id="prodModal" onclick="backdropClose(event, 'prodModal')">
+    <div class="modal">
+      <div class="row" style="margin-bottom: 14px;">
+        <h2 class="cal" style="font-size: 22px;" id="prodModalTitle">Dodaj coś produktywnego</h2>
+        <button class="icon-btn" onclick="closeModal('prodModal')">✕</button>
+      </div>
+      <div class="field">
+        <label id="lblPName">Co zrobiłeś?</label>
+        <input class="input" id="pName" placeholder="np. Posprzątałem biurko, pomogłem w domu..." />
+      </div>
+      <div class="field">
+        <label id="lblPAttr">Atrybuty (wybierz max 2)</label>
+        <div class="attr-chips" id="pAttrChips"></div>
+      </div>
+      <div class="field">
+        <label id="lblPDiff">Poziom trudności (XP)</label>
+        <div class="diff-grid" id="pDiffGrid"></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-top: 12px;" id="btnSaveProd" onclick="saveProd()">Dodaj XP</button>
     </div>
   </div>
 
@@ -538,17 +594,43 @@
   </div>
 
   <script>
-    const STORE_KEY = 'scutum_rpg_v3';
+    const STORE_KEY = 'scutum_rpg_v4';
     const SEASON_LENGTH = 90;
     const ATTR_KEYS = ['work', 'strength', 'intel', 'discipline', 'creativity', 'mentality'];
+    const ATTR_COLORS = {
+      work: '#3b82f6',       // Niebieski
+      strength: '#ef4444',   // Czerwony
+      intel: '#06b6d4',      // Cyjan
+      discipline: '#f59e0b', // Bursztynowy
+      creativity: '#a855f7', // Fioletowy
+      mentality: '#10b981'   // Szmaragdowy
+    };
+
+    const RANKS = [
+      { minLvl: 1,  color: '#cd7f32', glow: 'rgba(205,127,50,0.35)',  pl: 'Brąz',      en: 'Bronze',   es: 'Bronce' },
+      { minLvl: 5,  color: '#c0c0c8', glow: 'rgba(192,192,200,0.35)', pl: 'Srebro',    en: 'Silver',   es: 'Plata' },
+      { minLvl: 10, color: '#eab308', glow: 'rgba(234,179,8,0.35)',   pl: 'Złoto',     en: 'Gold',     es: 'Oro' },
+      { minLvl: 15, color: '#2dd4bf', glow: 'rgba(45,212,191,0.35)',  pl: 'Platyna',   en: 'Platinum', es: 'Platino' },
+      { minLvl: 20, color: '#38bdf8', glow: 'rgba(56,189,248,0.45)',  pl: 'Diament',   en: 'Diamond',  es: 'Diamante' },
+      { minLvl: 30, color: '#a855f7', glow: 'rgba(168,85,247,0.45)',  pl: 'Mistrz',    en: 'Master',   es: 'Maestro' },
+      { minLvl: 40, color: '#fb7185', glow: 'rgba(251,113,133,0.45)', pl: 'Arcymistrz',en: 'Grandmaster', es: 'Gran Maestro' }
+    ];
+
+    function getRankForLevel(lvl) {
+      let r = RANKS[0];
+      for (const rk of RANKS) {
+        if (lvl >= rk.minLvl) r = rk;
+      }
+      return r;
+    }
 
     const I18N = {
       pl: {
         season: 'Sezon', goals: 'Cele', stats: 'Staty', settings: 'Opcje',
         dayPrefix: 'Dzień', daysShort: 'dni', today: 'Dziś',
-        levelProgress: 'Postęp poziomu', level: 'Poziom',
-        habits: 'Nawyki', quitHabits: 'Quit Habits',
-        noHabits: 'Brak nawyków na ten dzień.', noQuit: 'Brak nawyków do rzucenia.',
+        total: 'Łącznie', habits: 'Nawyki', productive: 'Coś produktywnego', addShort: '+ Dodaj',
+        quitHabits: 'Quit Habits',
+        noHabits: 'Brak nawyków na ten dzień.', noProd: 'Brak wpisów na ten dzień.', noQuit: 'Brak nawyków do rzucenia.',
         goalsActive: 'Cele w trakcie', goalsDone: 'Cele wykonane', addGoal: '+ Dodaj cel',
         noGoalsActive: 'Brak celów w trakcie.', noGoalsDone: 'Brak wykonanych celów.',
         stateVsGoal: 'Stan vs Cel', setTarget: 'Ustaw cel', legendCurrent: 'Aktualny stan', legendTarget: 'Cel',
@@ -560,7 +642,8 @@
         seasonTitle: 'Sezon (stałe 90 dni)', seasonActive: 'Aktywny dzień', seasonFixed: 'długość stała',
         resetSeason: 'Zacznij nowy sezon od dnia 1', backup: 'Kopia zapasowa', exportJson: 'Eksportuj JSON', resetAll: 'Resetuj dane',
         newHabit: 'Nowy nawyk', editHabit: 'Edytuj nawyk', type: 'Typ', optBuild: 'Nawyk do budowania', optQuit: 'Quit Habit (rzucanie — osobny XP)',
-        name: 'Nazwa', attr: 'Atrybut', diff: 'Poziom trudności', diffQuit: 'Trudność rzucenia (osobny XP)', days: 'Dni tygodnia',
+        name: 'Nazwa', attrMax2: 'Atrybuty (wybierz max 2)', diff: 'Poziom trudności', diffQuit: 'Trudność rzucenia (osobny XP)', days: 'Dni tygodnia',
+        prodTitle: 'Dodaj coś produktywnego', prodName: 'Co zrobiłeś?', prodSave: 'Dodaj XP',
         save: 'Zapisz', del: 'Usuń', relapse: 'Wpadka',
         newGoal: 'Nowy cel', editGoal: 'Edytuj cel', gName: 'Nazwa celu', gDeadline: 'Termin osiągnięcia', gDiff: 'Trudność celu',
         gPlan: 'Plan działania', gNotes: 'Notatki odnośnie celu', gSummary: 'Podsumowanie po osiągnięciu', saveGoal: 'Zapisz cel',
@@ -569,18 +652,18 @@
         diffs: { easy: 'Łatwy', medium: 'Średni', hard: 'Trudny', extreme: 'Ekstremalny' },
         attrs: { work: 'Praca', strength: 'Siła', intel: 'Inteligencja', discipline: 'Dyscyplina', creativity: 'Kreatywność', mentality: 'Mentality' },
         faq: [
-          { q: 'Jak działa system XP i poziomów?', a: 'Każdy ukończony nawyk, dzień bez wpadki w Quit Habits oraz osiągnięty cel dodaje XP. Co 100 XP wchodzisz na wyższy poziom.' },
-          { q: 'Czym jest sezon 90 dni?', a: 'Sezon to stały, 90-dniowy blok rozwoju. Możesz w dowolnym momencie zresetować go do dnia 1 w ustawieniach.' },
-          { q: 'Gdzie zapisują się moje dane?', a: 'Wszystkie dane są zapisywane lokalnie w pamięci przeglądarki na Twoim urządzeniu. Użyj eksportu JSON jako kopii zapasowej.' },
-          { q: 'Jak działa kara za wpadkę w Quit Habits?', a: 'Kliknięcie „Wpadka” cofa połowę XP zarobionego na danym nawyku i resetuje jego licznik czasu.' }
+          { q: 'Jak działają rangi i pierścień poziomu?', a: 'Co 100 XP wchodzisz na wyższy poziom. Wraz z poziomem zmienia się ranga i kolor pierścienia: Brąz (1), Srebro (5), Złoto (10), Platyna (15), Diament (20), Mistrz (30), Arcymistrz (40).' },
+          { q: 'Co to jest sekcja „Coś produktywnego”?', a: 'To jednorazowe dobre rzeczy, które nie są stałym nawykiem (np. dodatkowe sprzątanie, pomoc). Możesz przypisać im max 2 atrybuty i zdobyć XP.' },
+          { q: 'Jak dzielone jest XP przy 2 atrybutach?', a: 'Oba wybrane atrybuty otrzymują po połowie wartości XP zadania (zaokrąglone w górę), a Twój poziom główny dostaje pełną pulę.' },
+          { q: 'Gdzie zapisują się moje dane?', a: 'Wszystkie dane są zapisywane lokalnie w pamięci przeglądarki. Użyj eksportu JSON jako kopii zapasowej.' }
         ]
       },
       en: {
         season: 'Season', goals: 'Goals', stats: 'Stats', settings: 'Options',
         dayPrefix: 'Day', daysShort: 'days', today: 'Today',
-        levelProgress: 'Level progress', level: 'Level',
-        habits: 'Habits', quitHabits: 'Quit Habits',
-        noHabits: 'No habits for this day.', noQuit: 'No quit habits yet.',
+        total: 'Total', habits: 'Habits', productive: 'Productive log', addShort: '+ Add',
+        quitHabits: 'Quit Habits',
+        noHabits: 'No habits for this day.', noProd: 'No entries for this day.', noQuit: 'No quit habits yet.',
         goalsActive: 'Active goals', goalsDone: 'Completed goals', addGoal: '+ Add goal',
         noGoalsActive: 'No active goals.', noGoalsDone: 'No completed goals yet.',
         stateVsGoal: 'Current vs Goal', setTarget: 'Set goal', legendCurrent: 'Current', legendTarget: 'Goal',
@@ -592,7 +675,8 @@
         seasonTitle: 'Season (fixed 90 days)', seasonActive: 'Current day', seasonFixed: 'fixed length',
         resetSeason: 'Start a new season from day 1', backup: 'Backup', exportJson: 'Export JSON', resetAll: 'Reset data',
         newHabit: 'New habit', editHabit: 'Edit habit', type: 'Type', optBuild: 'Build habit', optQuit: 'Quit Habit (separate XP)',
-        name: 'Name', attr: 'Attribute', diff: 'Difficulty', diffQuit: 'Quit difficulty (separate XP)', days: 'Days of week',
+        name: 'Name', attrMax2: 'Attributes (max 2)', diff: 'Difficulty', diffQuit: 'Quit difficulty (separate XP)', days: 'Days of week',
+        prodTitle: 'Add something productive', prodName: 'What did you do?', prodSave: 'Add XP',
         save: 'Save', del: 'Delete', relapse: 'Relapse',
         newGoal: 'New goal', editGoal: 'Edit goal', gName: 'Goal name', gDeadline: 'Deadline', gDiff: 'Goal difficulty',
         gPlan: 'Action plan', gNotes: 'Notes', gSummary: 'Summary after completion', saveGoal: 'Save goal',
@@ -601,18 +685,18 @@
         diffs: { easy: 'Easy', medium: 'Medium', hard: 'Hard', extreme: 'Extreme' },
         attrs: { work: 'Work', strength: 'Strength', intel: 'Intelligence', discipline: 'Discipline', creativity: 'Creativity', mentality: 'Mentality' },
         faq: [
-          { q: 'How do XP and levels work?', a: 'Completed habits, clean days in Quit Habits, and finished goals grant XP. Every 100 XP levels you up.' },
-          { q: 'What is a 90-day season?', a: 'A fixed 90-day self-improvement cycle. You can restart from day 1 anytime in Options.' },
-          { q: 'Where is my data stored?', a: 'All data stays locally in your browser storage. Use Export JSON to create a backup.' },
-          { q: 'How does the Quit Habit relapse penalty work?', a: 'Pressing Relapse deducts 50% of the XP earned by that habit and resets its timer.' }
+          { q: 'How do ranks and the level ring work?', a: 'Every 100 XP levels you up. Your rank and ring color evolve: Bronze (1), Silver (5), Gold (10), Platinum (15), Diamond (20), Master (30), Grandmaster (40).' },
+          { q: 'What is Productive log?', a: 'One-off productive actions that are not recurring habits. Assign up to 2 attributes and earn XP.' },
+          { q: 'How is XP split with 2 attributes?', a: 'Both selected attributes receive half the XP (rounded up), while your overall level gets the full amount.' },
+          { q: 'Where is my data stored?', a: 'Locally in your browser storage. Use Export JSON for backups.' }
         ]
       },
       es: {
         season: 'Temporada', goals: 'Metas', stats: 'Stats', settings: 'Opciones',
         dayPrefix: 'Día', daysShort: 'días', today: 'Hoy',
-        levelProgress: 'Progreso de nivel', level: 'Nivel',
-        habits: 'Hábitos', quitHabits: 'Dejar hábitos',
-        noHabits: 'Sin hábitos para este día.', noQuit: 'Sin hábitos para dejar.',
+        total: 'Total', habits: 'Hábitos', productive: 'Algo productivo', addShort: '+ Añadir',
+        quitHabits: 'Dejar hábitos',
+        noHabits: 'Sin hábitos para este día.', noProd: 'Sin registros para este día.', noQuit: 'Sin hábitos para dejar.',
         goalsActive: 'Metas en curso', goalsDone: 'Metas completadas', addGoal: '+ Añadir meta',
         noGoalsActive: 'Sin metas en curso.', noGoalsDone: 'Sin metas completadas.',
         stateVsGoal: 'Actual vs Meta', setTarget: 'Definir meta', legendCurrent: 'Actual', legendTarget: 'Meta',
@@ -624,7 +708,8 @@
         seasonTitle: 'Temporada (90 días fijos)', seasonActive: 'Día actual', seasonFixed: 'duración fija',
         resetSeason: 'Empezar nueva temporada desde día 1', backup: 'Copia de seguridad', exportJson: 'Exportar JSON', resetAll: 'Reiniciar datos',
         newHabit: 'Nuevo hábito', editHabit: 'Editar hábito', type: 'Tipo', optBuild: 'Hábito a construir', optQuit: 'Dejar hábito (XP separado)',
-        name: 'Nombre', attr: 'Atributo', diff: 'Dificultad', diffQuit: 'Dificultad al dejar (XP separado)', days: 'Días de la semana',
+        name: 'Nombre', attrMax2: 'Atributos (máx. 2)', diff: 'Dificultad', diffQuit: 'Dificultad al dejar (XP separado)', days: 'Días de la semana',
+        prodTitle: 'Añadir algo productivo', prodName: '¿Qué hiciste?', prodSave: 'Añadir XP',
         save: 'Guardar', del: 'Eliminar', relapse: 'Recaída',
         newGoal: 'Nueva meta', editGoal: 'Editar meta', gName: 'Nombre de la meta', gDeadline: 'Fecha límite', gDiff: 'Dificultad',
         gPlan: 'Plan de acción', gNotes: 'Notas', gSummary: 'Resumen al completar', saveGoal: 'Guardar meta',
@@ -633,10 +718,10 @@
         diffs: { easy: 'Fácil', medium: 'Medio', hard: 'Difícil', extreme: 'Extremo' },
         attrs: { work: 'Trabajo', strength: 'Fuerza', intel: 'Inteligencia', discipline: 'Disciplina', creativity: 'Creatividad', mentality: 'Mentality' },
         faq: [
-          { q: '¿Cómo funcionan el XP y los niveles?', a: 'Cada hábito completado, día limpio y meta cumplida suma XP. Cada 100 XP subes de nivel.' },
-          { q: '¿Qué es la temporada de 90 días?', a: 'Un ciclo fijo de 90 días de mejora personal. Puedes reiniciarlo desde el día 1 en Opciones.' },
-          { q: '¿Dónde se guardan mis datos?', a: 'Todos los datos se guardan localmente en tu navegador. Usa Exportar JSON para hacer una copia.' },
-          { q: '¿Cómo funciona la penalización por recaída?', a: 'Al pulsar Recaída se resta el 50% del XP ganado en ese hábito y se reinicia el contador.' }
+          { q: '¿Cómo funcionan los rangos y el anillo?', a: 'Cada 100 XP subes de nivel. El rango y color cambian: Bronce (1), Plata (5), Oro (10), Platino (15), Diamante (20), Maestro (30), Gran Maestro (40).' },
+          { q: '¿Qué es Algo productivo?', a: 'Acciones productivas puntuales que no son hábitos diarios. Asigna hasta 2 atributos y gana XP.' },
+          { q: '¿Cómo se reparte el XP con 2 atributos?', a: 'Cada atributo recibe la mitad del XP (redondeado hacia arriba) y tu nivel general recibe el total.' },
+          { q: '¿Dónde se guardan mis datos?', a: 'Localmente en tu navegador. Usa Exportar JSON como copia de seguridad.' }
         ]
       }
     };
@@ -667,10 +752,11 @@
       selectedDateKey: new Date().toISOString().slice(0, 10),
       targetAttrs: { work: 200, strength: 200, intel: 200, discipline: 200, creativity: 150, mentality: 200 },
       habits: [
-        { id: '1', type: 'build', name: 'Trening siłowy', attr: 'strength', difficulty: 'hard', xp: 35, days: [0,2,4], doneDates: {} },
-        { id: '2', type: 'build', name: 'Głęboka praca 60 min', attr: 'work', difficulty: 'medium', xp: 20, days: [0,1,2,3,4], doneDates: {} },
+        { id: '1', type: 'build', name: 'Trening siłowy', attrs: ['strength', 'discipline'], difficulty: 'hard', xp: 35, days: [0,2,4], doneDates: {} },
+        { id: '2', type: 'build', name: 'Głęboka praca 60 min', attrs: ['work'], difficulty: 'medium', xp: 20, days: [0,1,2,3,4], doneDates: {} },
         { id: '3', type: 'quit', name: 'Doomscrolling', difficulty: 'medium', xp: 10, startDate: Date.now() - 3 * 86400000 }
       ],
+      productiveLogs: [],
       goals: [
         {
           id: 'g1', name: 'Utrzymać 7 dni bez wpadek', deadline: '', difficulty: 'medium', xp: 80,
@@ -684,6 +770,9 @@
     let editingGoalId = null;
     let modalDays = [0,1,2,3,4,5,6];
     let modalDiff = 'medium';
+    let modalAttrs = ['work'];
+    let prodDiff = 'medium';
+    let prodAttrs = ['work'];
     let goalDiff = 'medium';
     let currentTab = 'today';
     let draftTargets = {};
@@ -693,9 +782,15 @@
       return LEGACY_ATTR_MAP[val] || 'work';
     }
 
+    function getHabitAttrs(h) {
+      if (Array.isArray(h.attrs) && h.attrs.length) return h.attrs.map(normalizeAttrKey).slice(0, 2);
+      if (h.attr) return [normalizeAttrKey(h.attr)];
+      return ['work'];
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORE_KEY);
+        const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem('scutum_rpg_v3');
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         const cleanTargets = {};
@@ -706,9 +801,16 @@
         });
         const cleanHabits = (parsed.habits || defaultState.habits).map(h => ({
           ...h,
-          attr: h.type === 'quit' ? null : normalizeAttrKey(h.attr)
+          attrs: h.type === 'quit' ? [] : getHabitAttrs(h)
         }));
-        return { ...defaultState, ...parsed, targetAttrs: cleanTargets, habits: cleanHabits, lang: I18N[parsed.lang] ? parsed.lang : 'pl' };
+        return {
+          ...defaultState,
+          ...parsed,
+          targetAttrs: cleanTargets,
+          habits: cleanHabits,
+          productiveLogs: Array.isArray(parsed.productiveLogs) ? parsed.productiveLogs : [],
+          lang: I18N[parsed.lang] ? parsed.lang : 'pl'
+        };
       } catch {
         return structuredClone(defaultState);
       }
@@ -719,11 +821,9 @@
     function setLanguage(lang) { state.lang = lang; saveState(); render(); }
 
     function dateKeyFromOffset(offsetDays) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
+      const d = new Date(); d.setDate(d.getDate() + offsetDays);
       return d.toISOString().slice(0, 10);
     }
-
     function todayKey() { return dateKeyFromOffset(0); }
 
     function getSeasonDay() {
@@ -741,26 +841,39 @@
     function computeTotalXp() {
       let quitXp = 0;
       state.habits.filter(h => h.type === 'quit').forEach(h => quitXp += getQuitStats(h).earnedXp);
-      return Math.max(0, state.totalXp + state.goalsXp + quitXp);
+      let prodXp = 0;
+      state.productiveLogs.forEach(p => prodXp += (p.xp || 0));
+      return Math.max(0, state.totalXp + state.goalsXp + quitXp + prodXp);
     }
 
     function computeStreak() {
       const q = state.habits.filter(h => h.type === 'quit');
       const maxQuit = q.length ? Math.max(...q.map(h => getQuitStats(h).days)) : 0;
-      const anyToday = state.habits.some(h => h.type === 'build' && h.doneDates && h.doneDates[todayKey()]);
-      return Math.max(maxQuit, anyToday ? 1 : 0);
+      const anyHabitToday = state.habits.some(h => h.type === 'build' && h.doneDates && h.doneDates[todayKey()]);
+      const anyProdToday = state.productiveLogs.some(p => p.dateKey === todayKey());
+      return Math.max(maxQuit, (anyHabitToday || anyProdToday) ? 1 : 0);
     }
 
     function computeAttrScores() {
       const scores = {};
       ATTR_KEYS.forEach(k => scores[k] = 0);
+
       state.habits.forEach(h => {
         if (h.type === 'build') {
-          const k = normalizeAttrKey(h.attr);
+          const attrs = getHabitAttrs(h);
           const count = Object.values(h.doneDates || {}).filter(Boolean).length;
-          scores[k] += count * h.xp;
+          const share = Math.ceil(h.xp / attrs.length);
+          attrs.forEach(k => scores[k] += count * share);
         }
       });
+
+      state.productiveLogs.forEach(p => {
+        const attrs = (p.attrs || []).map(normalizeAttrKey).slice(0, 2);
+        if (!attrs.length) return;
+        const share = Math.ceil((p.xp || 0) / attrs.length);
+        attrs.forEach(k => scores[k] += share);
+      });
+
       return scores;
     }
 
@@ -807,9 +920,9 @@
     function applyStaticTranslations() {
       const tr = t();
       document.documentElement.lang = state.lang;
-      document.getElementById('lblLevelProgress').textContent = tr.levelProgress;
-      document.getElementById('lblLevel').textContent = tr.level;
       document.getElementById('lblHabits').textContent = tr.habits;
+      document.getElementById('lblProductive').textContent = tr.productive;
+      document.getElementById('btnAddProd').textContent = tr.addShort;
       document.getElementById('lblQuitHabits').textContent = tr.quitHabits;
       document.getElementById('lblGoalsActive').textContent = tr.goalsActive;
       document.getElementById('lblGoalsDone').textContent = tr.goalsDone;
@@ -843,10 +956,15 @@
       document.getElementById('optBuild').textContent = tr.optBuild;
       document.getElementById('optQuit').textContent = tr.optQuit;
       document.getElementById('lblHName').textContent = tr.name;
-      document.getElementById('lblHAttr').textContent = tr.attr;
+      document.getElementById('lblHAttr').textContent = tr.attrMax2;
       document.getElementById('lblHDays').textContent = tr.days;
       document.getElementById('btnSaveHabit').textContent = tr.save;
       document.getElementById('hDeleteBtn').textContent = tr.del;
+      document.getElementById('prodModalTitle').textContent = tr.prodTitle;
+      document.getElementById('lblPName').textContent = tr.prodName;
+      document.getElementById('lblPAttr').textContent = tr.attrMax2;
+      document.getElementById('lblPDiff').textContent = tr.diff;
+      document.getElementById('btnSaveProd').textContent = tr.prodSave;
       document.getElementById('lblGName').textContent = tr.gName;
       document.getElementById('lblGDeadline').textContent = tr.gDeadline;
       document.getElementById('lblGDiff').textContent = tr.gDiff;
@@ -862,10 +980,6 @@
         btn.classList.toggle('selected', btn.dataset.lang === state.lang);
       });
 
-      document.getElementById('hAttr').innerHTML = ATTR_KEYS.map(k =>
-        `<option value="${k}">${tr.attrs[k]}</option>`
-      ).join('');
-
       document.getElementById('faqContainer').innerHTML = tr.faq.map(item => `
         <details class="faq-item">
           <summary>${item.q}</summary>
@@ -874,8 +988,14 @@
       `).join('');
     }
 
-    function diffLabelOf(item) {
-      return t().diffs[item.difficulty] || t().diffs.medium;
+    function diffLabelOf(item) { return t().diffs[item.difficulty] || t().diffs.medium; }
+
+    function renderAttrTags(attrs) {
+      const tr = t();
+      return attrs.map(k => {
+        const key = normalizeAttrKey(k);
+        return `<span class="attr-tag"><span class="attr-dot" style="background:${ATTR_COLORS[key]};"></span>${tr.attrs[key]}</span>`;
+      }).join('');
     }
 
     function renderGoalCard(g) {
@@ -910,12 +1030,25 @@
       document.getElementById('streakBadge').textContent = `${streak} ${tr.daysShort}`;
       document.getElementById('streakCard').classList.toggle('active-streak', streak > 0);
 
+      // Apple-style Level & Rank Ring
       const xp = computeTotalXp();
       const lvl = Math.floor(xp / 100) + 1;
       const inLvl = xp % 100;
-      document.getElementById('lvlLabel').textContent = `LVL ${lvl}`;
-      document.getElementById('xpLabel').textContent = `${inLvl} / 100 XP · ${tr.goals}: ${state.goalsXp} XP`;
-      document.getElementById('xpFill').style.width = `${inLvl}%`;
+      const rank = getRankForLevel(lvl);
+      const circum = 2 * Math.PI * 39; // 245.04
+      const offset = circum - (inLvl / 100) * circum;
+
+      const ringEl = document.getElementById('ringProgress');
+      ringEl.style.strokeDasharray = circum.toFixed(2);
+      ringEl.style.strokeDashoffset = offset.toFixed(2);
+      ringEl.style.stroke = rank.color;
+      ringEl.style.filter = `drop-shadow(0 0 6px ${rank.glow})`;
+
+      document.getElementById('ringLvl').textContent = lvl;
+      document.getElementById('rankDot').style.background = rank.color;
+      document.getElementById('rankName').textContent = rank[state.lang] || rank.pl;
+      document.getElementById('xpLabel').textContent = `${inLvl} / 100 XP`;
+      document.getElementById('xpMeta').textContent = `${tr.total}: ${xp} XP · ${tr.goals}: ${state.goalsXp} XP`;
 
       const offsets = [-4, -3, -2, -1, 0];
       document.getElementById('calStrip').innerHTML = offsets.map(off => {
@@ -935,14 +1068,15 @@
       document.getElementById('habitsList').innerHTML = buildHabits.length
         ? buildHabits.map(h => {
             const done = !!(h.doneDates && h.doneDates[state.selectedDateKey]);
-            const attrLabel = tr.attrs[normalizeAttrKey(h.attr)] || h.attr;
+            const attrs = getHabitAttrs(h);
             return `
               <div class="habit-item">
-                <div style="display:flex; align-items:center; gap:12px; flex:1; cursor:pointer;" onclick="toggleHabit('${h.id}')">
-                  <div class="check ${done ? 'done' : ''}">${done ? '✓' : ''}</div>
+                <div style="display:flex; align-items:flex-start; gap:12px; flex:1; cursor:pointer;" onclick="toggleHabit('${h.id}')">
+                  <div class="check ${done ? 'done' : ''}" style="margin-top:2px;">${done ? '✓' : ''}</div>
                   <div>
                     <div style="font-weight:600; ${done ? 'text-decoration:line-through; color:var(--muted);' : ''}">${h.name}</div>
-                    <div class="meta">${attrLabel} · ${diffLabelOf(h)} · +${h.xp} XP</div>
+                    <div class="meta">${diffLabelOf(h)} · +${h.xp} XP</div>
+                    <div>${renderAttrTags(attrs)}</div>
                   </div>
                 </div>
                 <button class="icon-btn" onclick="openHabitModal('${h.id}')">✎</button>
@@ -951,6 +1085,22 @@
           }).join('')
         : `<div class="card meta">${tr.noHabits}</div>`;
 
+      // Productive logs for selected date
+      const dayProds = state.productiveLogs.filter(p => p.dateKey === state.selectedDateKey);
+      document.getElementById('prodList').innerHTML = dayProds.length
+        ? dayProds.map(p => `
+            <div class="habit-item">
+              <div style="flex:1;">
+                <div style="font-weight:600;">${p.name}</div>
+                <div class="meta">${diffLabelOf(p)} · +${p.xp} XP</div>
+                <div>${renderAttrTags(p.attrs || [])}</div>
+              </div>
+              <button class="icon-btn" onclick="deleteProd('${p.id}')">✕</button>
+            </div>
+          `).join('')
+        : `<div class="card meta">${tr.noProd}</div>`;
+
+      // Quit habits
       const quitHabits = state.habits.filter(h => h.type === 'quit');
       document.getElementById('quitList').innerHTML = quitHabits.length
         ? quitHabits.map(h => {
@@ -970,7 +1120,7 @@
           }).join('')
         : `<div class="card meta">${tr.noQuit}</div>`;
 
-      // Goals split into Active and Done
+      // Goals
       const activeGoals = state.goals.filter(g => !g.done);
       const doneGoals = state.goals.filter(g => g.done);
       document.getElementById('goalsDoneCount').textContent = doneGoals.length;
@@ -981,19 +1131,27 @@
         ? doneGoals.map(renderGoalCard).join('')
         : `<div class="card meta">${tr.noGoalsDone}</div>`;
 
-      // Attributes & missing XP to target (including Mentality)
+      // Attributes with individual colors & progress bars
       const scores = computeAttrScores();
       document.getElementById('attrsList').innerHTML = ATTR_KEYS.map(k => {
         const cur = scores[k] || 0;
         const tgt = state.targetAttrs[k] || 150;
         const left = Math.max(0, tgt - cur);
+        const pct = Math.min(100, Math.round((cur / Math.max(1, tgt)) * 100));
+        const col = ATTR_COLORS[k];
         return `
-          <div class="habit-item">
-            <div>
-              <div style="font-weight:600;">${tr.attrs[k]}</div>
-              <div class="meta">${tr.target}: ${tgt} XP · ${tr.missing}: ${left} XP</div>
+          <div class="habit-item" style="display:block;">
+            <div class="row">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="attr-dot" style="background:${col}; width:10px; height:10px;"></span>
+                <div style="font-weight:600;">${tr.attrs[k]}</div>
+              </div>
+              <div class="cal" style="font-size:16px; color:${col};">${cur} XP</div>
             </div>
-            <div class="cal" style="font-size:16px;">${cur} XP</div>
+            <div class="meta" style="margin-top:4px;">${tr.target}: ${tgt} XP · ${tr.missing}: ${left} XP</div>
+            <div class="attr-bar-track">
+              <div class="attr-bar-fill" style="width:${pct}%; background:${col};"></div>
+            </div>
           </div>
         `;
       }).join('');
@@ -1031,17 +1189,23 @@
         const ang = (Math.PI * 2 / ATTR_KEYS.length) * i - Math.PI / 2;
         const cRatio = Math.max(0.06, Math.min(1, (scores[k] || 0) / maxVal));
         const tRatio = Math.max(0.06, Math.min(1, (state.targetAttrs[k] || 100) / maxVal));
-        curPts.push(`${cx + Math.cos(ang)*r*cRatio},${cy + Math.sin(ang)*r*cRatio}`);
+        const cxPt = cx + Math.cos(ang)*r*cRatio;
+        const cyPt = cy + Math.sin(ang)*r*cRatio;
+        curPts.push(`${cxPt},${cyPt}`);
         tgtPts.push(`${cx + Math.cos(ang)*r*tRatio},${cy + Math.sin(ang)*r*tRatio}`);
 
         const lx = cx + Math.cos(ang)*(r + 32);
         const ly = cy + Math.sin(ang)*(r + 32);
         html += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(ang)*r}" y2="${cy + Math.sin(ang)*r}" stroke="${grid}" stroke-width="1"/>`;
-        html += `<text x="${lx}" y="${ly}" fill="${textCol}" font-size="11" font-family="Inter, sans-serif" letter-spacing="0.3" text-anchor="middle" dominant-baseline="middle">${tr.attrs[k]}</text>`;
+        html += `<text x="${lx}" y="${ly}" fill="${ATTR_COLORS[k]}" font-size="11" font-weight="600" font-family="Inter, sans-serif" letter-spacing="0.3" text-anchor="middle" dominant-baseline="middle">${tr.attrs[k]}</text>`;
       });
 
       html += `<polygon points="${tgtPts.join(' ')}" fill="${tgtFill}" stroke="${tgtStroke}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
       html += `<polygon points="${curPts.join(' ')}" fill="${curFill}" stroke="${curStroke}" stroke-width="2.2"/>`;
+      ATTR_KEYS.forEach((k, i) => {
+        const [px, py] = curPts[i].split(',');
+        html += `<circle cx="${px}" cy="${py}" r="4" fill="${ATTR_COLORS[k]}" stroke="${textCol}" stroke-width="1"/>`;
+      });
       svg.innerHTML = html;
     }
 
@@ -1074,11 +1238,44 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
 
+    function renderAttrChips(containerId, selectedArr, toggleFnName) {
+      const tr = t();
+      document.getElementById(containerId).innerHTML = ATTR_KEYS.map(k => {
+        const sel = selectedArr.includes(k);
+        return `<button type="button" class="chip ${sel ? 'selected' : ''}" onclick="${toggleFnName}('${k}')"><span class="attr-dot" style="background:${ATTR_COLORS[k]};"></span>${tr.attrs[k]}</button>`;
+      }).join('');
+    }
+
+    function toggleHabitAttr(k) {
+      if (modalAttrs.includes(k)) {
+        if (modalAttrs.length > 1) modalAttrs = modalAttrs.filter(x => x !== k);
+      } else if (modalAttrs.length < 2) {
+        modalAttrs.push(k);
+      }
+      renderAttrChips('hAttrChips', modalAttrs, 'toggleHabitAttr');
+    }
+
+    function toggleProdAttr(k) {
+      if (prodAttrs.includes(k)) {
+        if (prodAttrs.length > 1) prodAttrs = prodAttrs.filter(x => x !== k);
+      } else if (prodAttrs.length < 2) {
+        prodAttrs.push(k);
+      }
+      renderAttrChips('pAttrChips', prodAttrs, 'toggleProdAttr');
+    }
+
     function renderDiffGrid() {
       const tr = t();
       const isQuit = document.getElementById('hType').value === 'quit';
       document.getElementById('hDiffGrid').innerHTML = DIFFICULTIES.map(d =>
         `<button type="button" class="chip ${modalDiff === d.id ? 'selected' : ''}" onclick="modalDiff='${d.id}';renderDiffGrid();">${tr.diffs[d.id]} · ${isQuit ? d.quitXp + ' XP/d' : d.xp + ' XP'}</button>`
+      ).join('');
+    }
+
+    function renderProdDiffGrid() {
+      const tr = t();
+      document.getElementById('pDiffGrid').innerHTML = DIFFICULTIES.map(d =>
+        `<button type="button" class="chip ${prodDiff === d.id ? 'selected' : ''}" onclick="prodDiff='${d.id}';renderProdDiffGrid();">${tr.diffs[d.id]} · ${d.xp} XP</button>`
       ).join('');
     }
 
@@ -1107,11 +1304,12 @@
       document.getElementById('habitModalTitle').textContent = h ? t().editHabit : t().newHabit;
       document.getElementById('hType').value = h ? h.type : 'build';
       document.getElementById('hName').value = h ? h.name : '';
-      document.getElementById('hAttr').value = h && h.attr ? normalizeAttrKey(h.attr) : 'work';
+      modalAttrs = h && h.type === 'build' ? getHabitAttrs(h) : ['work'];
       modalDiff = h && h.difficulty ? h.difficulty : 'medium';
       modalDays = h && h.days ? [...h.days] : [0,1,2,3,4,5,6];
       document.getElementById('hDeleteBtn').classList.toggle('hidden', !h);
       toggleHabitTypeUI();
+      renderAttrChips('hAttrChips', modalAttrs, 'toggleHabitAttr');
       renderDayChips();
       openModal('habitModal');
     }
@@ -1122,18 +1320,18 @@
       if (!name) return;
       const dObj = DIFFICULTIES.find(d => d.id === modalDiff) || DIFFICULTIES[1];
       const xp = type === 'quit' ? dObj.quitXp : dObj.xp;
-      const attr = type === 'quit' ? null : document.getElementById('hAttr').value;
+      const attrs = type === 'quit' ? [] : [...modalAttrs];
 
       if (editingHabitId) {
         const h = state.habits.find(x => x.id === editingHabitId);
         if (h) {
-          h.type = type; h.name = name; h.attr = attr; h.difficulty = modalDiff; h.xp = xp;
+          h.type = type; h.name = name; h.attrs = attrs; h.difficulty = modalDiff; h.xp = xp;
           if (type === 'build') h.days = modalDays.length ? modalDays : [0,1,2,3,4,5,6];
           if (type === 'quit' && !h.startDate) h.startDate = Date.now();
         }
       } else {
         state.habits.push({
-          id: String(Date.now()), type, name, attr, difficulty: modalDiff, xp,
+          id: String(Date.now()), type, name, attrs, difficulty: modalDiff, xp,
           days: type === 'build' ? (modalDays.length ? modalDays : [0,1,2,3,4,5,6]) : [],
           doneDates: {}, startDate: Date.now()
         });
@@ -1145,6 +1343,35 @@
       if (!editingHabitId) return;
       state.habits = state.habits.filter(x => x.id !== editingHabitId);
       saveState(); closeModal('habitModal'); render();
+    }
+
+    function openProdModal() {
+      document.getElementById('pName').value = '';
+      prodAttrs = ['work'];
+      prodDiff = 'medium';
+      renderAttrChips('pAttrChips', prodAttrs, 'toggleProdAttr');
+      renderProdDiffGrid();
+      openModal('prodModal');
+    }
+
+    function saveProd() {
+      const name = document.getElementById('pName').value.trim();
+      if (!name) return;
+      const dObj = DIFFICULTIES.find(d => d.id === prodDiff) || DIFFICULTIES[1];
+      state.productiveLogs.push({
+        id: 'p' + Date.now(),
+        name,
+        attrs: [...prodAttrs],
+        difficulty: prodDiff,
+        xp: dObj.xp,
+        dateKey: state.selectedDateKey
+      });
+      saveState(); closeModal('prodModal'); render();
+    }
+
+    function deleteProd(id) {
+      state.productiveLogs = state.productiveLogs.filter(p => p.id !== id);
+      saveState(); render();
     }
 
     function renderGoalDiffGrid() {
@@ -1222,7 +1449,10 @@
       const tr = t();
       document.getElementById('targetSteppers').innerHTML = ATTR_KEYS.map(k => `
         <div class="stepper-row">
-          <div style="font-weight:500; font-size:14px;">${tr.attrs[k]}</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="attr-dot" style="background:${ATTR_COLORS[k]}; width:9px; height:9px;"></span>
+            <div style="font-weight:500; font-size:14px;">${tr.attrs[k]}</div>
+          </div>
           <div class="stepper-controls">
             <button type="button" class="step-btn" onclick="adjustTarget('${k}', -25)">−</button>
             <div class="step-val" id="stepval-${k}">${draftTargets[k] || 150} XP</div>
