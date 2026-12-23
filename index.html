@@ -305,6 +305,43 @@
     .radar-legend { display: flex; justify-content: center; gap: 16px; font-size: 11px; color: var(--muted); margin-top: 6px; }
     .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
     .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    /* Heatmap 90-day season calendar */
+    .heatmap-grid {
+      display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; margin-top: 10px;
+    }
+    .hm-cell {
+      aspect-ratio: 1; border-radius: 4px; background: var(--surface-2);
+      border: 1px solid var(--border); cursor: pointer; transition: transform 0.15s ease;
+    }
+    .hm-cell:active { transform: scale(0.85); }
+    .hm-cell.lv1 { background: rgba(16, 185, 129, 0.28); border-color: rgba(16, 185, 129, 0.45); }
+    .hm-cell.lv2 { background: rgba(16, 185, 129, 0.58); border-color: rgba(16, 185, 129, 0.75); }
+    .hm-cell.lv3 { background: #10b981; border-color: #34d399; }
+    .hm-cell.selected { outline: 2px solid var(--text); outline-offset: 1px; }
+
+    /* Achievements grid */
+    .ach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .ach-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px; opacity: 0.55; transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .ach-card.unlocked { opacity: 1; border-color: rgba(234, 179, 8, 0.45); }
+    .ach-title { font-weight: 600; font-size: 13px; }
+    .ach-desc { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+    /* Timer modal */
+    .timer-display {
+      font-family: 'Cal Sans', 'Inter', sans-serif;
+      font-size: 46px; text-align: center; margin: 14px 0; letter-spacing: 0.04em;
+    }
+    .rating-row { display: flex; gap: 6px; }
+    .rating-btn {
+      flex: 1; padding: 9px 0; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    .rating-btn.active { background: var(--invert-bg); color: var(--invert-text); border-color: var(--invert-bg); }
+
   </style>
 </head>
 <body>
@@ -366,6 +403,13 @@
       </div>
       <div id="prodList"></div>
 
+
+      <div class="section-title">
+        <span id="lblJournal">Dziennik dnia</span>
+        <button class="btn btn-sm" id="btnEditJournal" onclick="openJournalModal()">Wpisz</button>
+      </div>
+      <div class="card" id="journalPreview"></div>
+
       <div class="section-title">
         <span id="lblQuitHabits">Quit Habits</span>
       </div>
@@ -402,6 +446,22 @@
           <span><i class="legend-dot" style="border:1.5px dashed var(--radar-target); background:transparent;"></i><span id="lblLegendTarget">Cel</span></span>
         </div>
       </div>
+
+
+      <div class="section-title"><span id="lblHeatmapSection">Kalendarz sezonu (90 dni)</span></div>
+      <div class="card" style="margin-bottom: 14px;">
+        <div class="row" style="margin-bottom: 4px;">
+          <span class="meta" id="lblHeatmapHint">Kliknij dzień, aby przejść do niego w Sezonie.</span>
+          <span class="meta" id="heatmapStats">0/90</span>
+        </div>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+      </div>
+
+      <div class="section-title">
+        <span id="lblAchSection">Odznaki i osiągnięcia</span>
+        <span id="achCount">0/0</span>
+      </div>
+      <div class="ach-grid" id="achGrid"></div>
 
       <div class="section-title"><span id="lblAttrsSection">Atrybuty i braki do celu</span></div>
       <div id="attrsList"></div>
@@ -593,8 +653,54 @@
     </div>
   </div>
 
+
+  <!-- FOCUS TIMER MODAL -->
+  <div class="modal-backdrop" id="timerModal" onclick="backdropClose(event, 'timerModal')">
+    <div class="modal">
+      <div class="row" style="margin-bottom: 10px;">
+        <h2 class="cal" style="font-size: 20px;" id="timerHabitName">Focus Timer</h2>
+        <button class="icon-btn" onclick="closeTimerModal()">✕</button>
+      </div>
+      <div class="row" style="margin-bottom: 6px;">
+        <button class="chip" onclick="setTimerPreset(15)">15 min</button>
+        <button class="chip" onclick="setTimerPreset(25)">25 min</button>
+        <button class="chip" onclick="setTimerPreset(45)">45 min</button>
+        <button class="chip" onclick="setTimerPreset(60)">60 min</button>
+      </div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="row">
+        <button class="btn btn-primary" style="flex:1;" id="btnTimerToggle" onclick="toggleTimer()">Start</button>
+        <button class="btn" id="btnTimerReset" onclick="resetTimer()">Reset</button>
+        <button class="btn" id="btnTimerComplete" onclick="completeFromTimer()">Zalicz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOURNAL MODAL -->
+  <div class="modal-backdrop" id="journalModal" onclick="backdropClose(event, 'journalModal')">
+    <div class="modal">
+      <div class="row" style="margin-bottom: 14px;">
+        <h2 class="cal" style="font-size: 22px;" id="journalModalTitle">Podsumowanie dnia</h2>
+        <button class="icon-btn" onclick="closeModal('journalModal')">✕</button>
+      </div>
+      <div class="field">
+        <label id="lblJRating">Ocena dnia (1–5)</label>
+        <div class="rating-row" id="jRatingRow"></div>
+      </div>
+      <div class="field">
+        <label id="lblJGood">Co poszło dobrze?</label>
+        <textarea class="textarea" id="jGood" placeholder="Najlepszy moment, wykonana robota..."></textarea>
+      </div>
+      <div class="field">
+        <label id="lblJImprove">Co poprawić jutro?</label>
+        <textarea class="textarea" id="jImprove" placeholder="Jeden konkretny wniosek..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" id="btnSaveJournal" onclick="saveJournal()">Zapisz (+10 Mentality XP)</button>
+    </div>
+  </div>
+
   <script>
-    const STORE_KEY = 'scutum_rpg_v4';
+    const STORE_KEY = 'scutum_rpg_v5';
     const SEASON_LENGTH = 90;
     const ATTR_KEYS = ['work', 'strength', 'intel', 'discipline', 'creativity', 'mentality'];
     const ATTR_COLORS = {
@@ -757,6 +863,8 @@
         { id: '3', type: 'quit', name: 'Doomscrolling', difficulty: 'medium', xp: 10, startDate: Date.now() - 3 * 86400000 }
       ],
       productiveLogs: [],
+      journals: {},
+      journalBonusXp: 0,
       goals: [
         {
           id: 'g1', name: 'Utrzymać 7 dni bez wpadek', deadline: '', difficulty: 'medium', xp: 80,
@@ -776,6 +884,28 @@
     let goalDiff = 'medium';
     let currentTab = 'today';
     let draftTargets = {};
+
+    const ACHIEVEMENTS = [
+      { id: 'first_habit', xpReq: 0, check: (s, sc) => s.habits.some(h => Object.values(h.doneDates || {}).some(Boolean)),
+        pl: ['Pierwszy krok', 'Ukończ dowolny nawyk'], en: ['First step', 'Complete any habit'], es: ['Primer paso', 'Completa un hábito'] },
+      { id: 'prod_1', check: (s) => (s.productiveLogs || []).length >= 1,
+        pl: ['Inicjatywa', 'Dodaj 1 wpis produktywny'], en: ['Initiative', 'Add 1 productive log'], es: ['Iniciativa', 'Añade 1 registro productivo'] },
+      { id: 'journal_3', check: (s) => Object.keys(s.journals || {}).length >= 3,
+        pl: ['Kronikarz', 'Zapisz 3 podsumowania dnia'], en: ['Chronicler', 'Save 3 daily journals'], es: ['Cronista', 'Guarda 3 diarios'] },
+      { id: 'streak_7', check: () => computeStreak() >= 7,
+        pl: ['Tydzień ognia', 'Osiągnij 7 dni streaku'], en: ['Week of fire', 'Reach a 7-day streak'], es: ['Semana de fuego', 'Alcanza 7 días de racha'] },
+      { id: 'attr_200', check: (s, sc) => Object.values(sc).some(v => v >= 200),
+        pl: ['Specjalizacja', 'Wbij 200 XP w dowolnym atrybucie'], en: ['Specialization', 'Reach 200 XP in any attribute'], es: ['Especialización', 'Alcanza 200 XP en un atributo'] },
+      { id: 'goal_1', check: (s) => (s.goals || []).some(g => g.done),
+        pl: ['Cel trafiony', 'Ukończ 1 cel'], en: ['Goal hit', 'Complete 1 goal'], es: ['Meta cumplida', 'Completa 1 meta'] }
+    ];
+
+    let timerHabitId = null;
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+    let draftRating = 4;
+
 
     function normalizeAttrKey(val) {
       if (ATTR_KEYS.includes(val)) return val;
@@ -843,7 +973,7 @@
       state.habits.filter(h => h.type === 'quit').forEach(h => quitXp += getQuitStats(h).earnedXp);
       let prodXp = 0;
       state.productiveLogs.forEach(p => prodXp += (p.xp || 0));
-      return Math.max(0, state.totalXp + state.goalsXp + quitXp + prodXp);
+      return Math.max(0, state.totalXp + state.goalsXp + quitXp + prodXp + (state.journalBonusXp || 0));
     }
 
     function computeStreak() {
@@ -874,6 +1004,9 @@
         attrs.forEach(k => scores[k] += share);
       });
 
+      Object.values(state.journals || {}).forEach(j => {
+        if (j && (j.good || j.improve)) scores.mentality += 10;
+      });
       return scores;
     }
 
@@ -1079,7 +1212,7 @@
                     <div>${renderAttrTags(attrs)}</div>
                   </div>
                 </div>
-                <button class="icon-btn" onclick="openHabitModal('${h.id}')">✎</button>
+                <button class="icon-btn" title="Timer" onclick="openTimerModal('${h.id}')">⏱</button><button class="icon-btn" onclick="openHabitModal('${h.id}')">✎</button>
               </div>
             `;
           }).join('')
@@ -1113,7 +1246,7 @@
                 </div>
                 <div style="display:flex; gap:6px;">
                   <button class="btn btn-danger btn-sm" onclick="relapseHabit('${h.id}')">${tr.relapse}</button>
-                  <button class="icon-btn" onclick="openHabitModal('${h.id}')">✎</button>
+                  <button class="icon-btn" title="Timer" onclick="openTimerModal('${h.id}')">⏱</button><button class="icon-btn" onclick="openHabitModal('${h.id}')">✎</button>
                 </div>
               </div>
             `;
@@ -1155,6 +1288,52 @@
           </div>
         `;
       }).join('');
+
+
+      // Journal preview
+      const tr2 = t();
+      const jEntry = (state.journals || {})[state.selectedDateKey];
+      document.getElementById('lblJournal').textContent = tr2.lang === 'en' ? 'Daily journal' : (tr2.lang === 'es' ? 'Diario del día' : 'Dziennik dnia');
+      document.getElementById('btnEditJournal').textContent = jEntry ? (tr2.lang === 'en' ? 'Edit' : (tr2.lang === 'es' ? 'Editar' : 'Edytuj')) : (tr2.lang === 'en' ? 'Write' : (tr2.lang === 'es' ? 'Escribir' : 'Wpisz'));
+      document.getElementById('journalPreview').innerHTML = jEntry
+        ? `<div style="font-weight:600; font-size:13px;">${tr2.lang === 'en' ? 'Rating' : (tr2.lang === 'es' ? 'Valoración' : 'Ocena')}: ${jEntry.rating}/5 · +10 Mentality XP</div>
+           ${jEntry.good ? `<div class="meta" style="margin-top:4px;">✓ ${jEntry.good}</div>` : ''}
+           ${jEntry.improve ? `<div class="meta" style="margin-top:2px;">→ ${jEntry.improve}</div>` : ''}`
+        : `<div class="meta">${tr2.lang === 'en' ? 'No entry for this day yet.' : (tr2.lang === 'es' ? 'Sin entrada para este día.' : 'Brak wpisu na ten dzień.')}</div>`;
+
+      // Heatmap 90 days
+      const hmGrid = document.getElementById('heatmapGrid');
+      if (hmGrid) {
+        let activeDays = 0;
+        let cells = '';
+        for (let i = SEASON_LENGTH - 1; i >= 0; i--) {
+          const d = new Date((state.seasonStart || Date.now()) + (SEASON_LENGTH - 1 - i) * 86400000);
+          const key = d.toISOString().slice(0, 10);
+          const doneH = state.habits.filter(h => h.type === 'build' && h.doneDates && h.doneDates[key]).length;
+          const prodH = (state.productiveLogs || []).filter(p => p.dateKey === key).length;
+          const hasJ = !!(state.journals && state.journals[key]);
+          const score = doneH * 2 + prodH + (hasJ ? 1 : 0);
+          if (score > 0) activeDays++;
+          const lv = score === 0 ? '' : (score <= 2 ? 'lv1' : (score <= 5 ? 'lv2' : 'lv3'));
+          const sel = state.selectedDateKey === key ? 'selected' : '';
+          cells += `<div class="hm-cell ${lv} ${sel}" title="${key}" onclick="selectDate('${key}');switchTab('today');"></div>`;
+        }
+        hmGrid.innerHTML = cells;
+        document.getElementById('heatmapStats').textContent = `${activeDays}/${SEASON_LENGTH}`;
+      }
+
+      // Achievements
+      const achGrid = document.getElementById('achGrid');
+      if (achGrid) {
+        let unlocked = 0;
+        achGrid.innerHTML = ACHIEVEMENTS.map(a => {
+          const ok = !!a.check(state, scores);
+          if (ok) unlocked++;
+          const [title, desc] = a[state.lang] || a.pl;
+          return `<div class="ach-card ${ok ? 'unlocked' : ''}"><div class="ach-title">${ok ? '★ ' : ''}${title}</div><div class="ach-desc">${desc}</div></div>`;
+        }).join('');
+        document.getElementById('achCount').textContent = `${unlocked}/${ACHIEVEMENTS.length}`;
+      }
 
       renderOverlayRadar();
     }
@@ -1475,6 +1654,94 @@
     function resetAll() {
       if (!confirm(t().resetAll + '?')) return;
       state = structuredClone(defaultState); saveState(); render();
+    }
+
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function openTimerModal(habitId) {
+      timerHabitId = habitId;
+      const h = state.habits.find(x => x.id === habitId);
+      document.getElementById('timerHabitName').textContent = h ? h.name : 'Focus Timer';
+      resetTimer();
+      openModal('timerModal');
+    }
+
+    function setTimerPreset(mins) {
+      stopTimer();
+      timerSeconds = mins * 60;
+      updateTimerDisplay();
+    }
+
+    function stopTimer() {
+      timerRunning = false;
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      document.getElementById('btnTimerToggle').textContent = 'Start';
+    }
+
+    function toggleTimer() {
+      if (timerRunning) { stopTimer(); return; }
+      timerRunning = true;
+      document.getElementById('btnTimerToggle').textContent = 'Pauza';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          stopTimer();
+          completeFromTimer();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() { stopTimer(); timerSeconds = 25 * 60; updateTimerDisplay(); }
+    function closeTimerModal() { stopTimer(); closeModal('timerModal'); }
+
+    function completeFromTimer() {
+      stopTimer();
+      if (timerHabitId) {
+        const h = state.habits.find(x => x.id === timerHabitId);
+        if (h) {
+          h.doneDates = h.doneDates || {};
+          if (!h.doneDates[state.selectedDateKey]) {
+            h.doneDates[state.selectedDateKey] = true;
+            state.totalXp += h.xp;
+            saveState(); render();
+          }
+        }
+      }
+      closeModal('timerModal');
+    }
+
+    function renderJournalRating() {
+      document.getElementById('jRatingRow').innerHTML = [1,2,3,4,5].map(n =>
+        `<button type="button" class="rating-btn ${draftRating === n ? 'active' : ''}" onclick="draftRating=${n};renderJournalRating();">${n}</button>`
+      ).join('');
+    }
+
+    function openJournalModal() {
+      const existing = (state.journals || {})[state.selectedDateKey];
+      draftRating = existing ? existing.rating : 4;
+      document.getElementById('jGood').value = existing ? (existing.good || '') : '';
+      document.getElementById('jImprove').value = existing ? (existing.improve || '') : '';
+      renderJournalRating();
+      openModal('journalModal');
+    }
+
+    function saveJournal() {
+      state.journals = state.journals || {};
+      const hadEntry = !!state.journals[state.selectedDateKey];
+      const good = document.getElementById('jGood').value.trim();
+      const improve = document.getElementById('jImprove').value.trim();
+      state.journals[state.selectedDateKey] = { rating: draftRating, good, improve };
+      if (!hadEntry && (good || improve)) {
+        state.journalBonusXp = (state.journalBonusXp || 0) + 10;
+      }
+      saveState(); closeModal('journalModal'); render();
     }
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
