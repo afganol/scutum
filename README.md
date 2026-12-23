@@ -1,13 +1,10 @@
-# Scutum — Self-Improvement RPG (v2)
+# Scutum — Self-Improvement RPG (v3)
 
-## Nowości w v2
-- Nagłówek **Dzień X/90** (z konfiguracją długości sezonu w Ustawieniach)
-- Zamienione miejscami **Streak** (prawy górny róg) i **LVL** (karta postępu XP)
-- Płynne animacje (wchodzenie kafelków, pop-check, animacje ikon, modali i przycisków)
-- Poziomy trudności zamiast ręcznego wpisywania XP (**Łatwy / Średni / Trudny / Ekstremalny**)
-- Wyśrodkowane modale z efektem **gloss / frosted glass**
-- Usunięty napis „auto-naliczanie”
-- **Pajęczyna celu** pod aktualnym stanem atrybutów (z własnymi suwakami)
-- Nawigacja z ikonami SVG zamiast samego tekstu
-- Zmiękczona paleta barw (ciemny grafit `#111113` i ciepła biel `#f2f2f4`)
-- Możliwość ustawienia własnego tła aplikacji (plik lub URL, np. grafika szachów *You vs You*)
+Poprawki na podstawie screenów i uwag:
+1. Animacja płomienia przy Streak.
+2. Mini-kalendarz tylko z aktualnym i poprzednimi dniami (bez przeglądania przyszłości).
+3. Quit Habits bez przypisywania atrybutu — osobny XP.
+4. „Cele” jako osobna kategoria XP (z terminem, planem działania, notatkami i podsumowaniem po osiągnięciu).
+5. Usunięty atrybut „Cele” z pajęczynki 5 atrybutów + nałożona pajęczyna celu na aktualny stan oraz wyliczenie brakującego XP.
+6. Stała długość sezonu (90 dni) bez możliwości ręcznej zmiany.
+7. Konto oparte o e-mail (przy zachowaniu trybu gościa).

@@ -1,27 +1,15 @@
 {
   "name": "Scutum — Self-Improvement RPG",
   "short_name": "Scutum",
-  "description": "Minimalistyczna aplikacja self-improvement RPG w stylu Apple z sezonami, wykresem pajęczynowym celu i Quit Habits.",
+  "description": "Minimalistyczna aplikacja self-improvement RPG w stylu Apple z sezonami, nakładaną pajęczyną celu i Quit Habits.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#111113",
   "theme_color": "#111113",
   "orientation": "portrait",
   "icons": [
-    {
-      "src": "icon-180.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

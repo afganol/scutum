@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Scutum — Self-Improvement RPG</title>
 
-  <!-- PWA / Apple Web App -->
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#111113" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -13,7 +12,6 @@
   <meta name="apple-mobile-web-app-title" content="Scutum" />
   <link rel="apple-touch-icon" href="icon-180.png" />
 
-  <!-- Fonts: Cal Sans + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,9 +19,8 @@
   <style>
     :root {
       --bg: #111113;
-      --bg-overlay: rgba(17, 17, 19, 0.72);
+      --bg-overlay: rgba(17, 17, 19, 0.74);
       --surface: rgba(28, 28, 30, 0.78);
-      --surface-solid: #1c1c1e;
       --surface-2: rgba(44, 44, 46, 0.75);
       --border: rgba(255, 255, 255, 0.10);
       --text: #e5e5e7;
@@ -32,22 +29,21 @@
       --danger-soft: rgba(255, 69, 58, 0.14);
       --invert-bg: #e5e5e7;
       --invert-text: #111113;
-      --glass-bg: rgba(28, 28, 32, 0.72);
+      --glass-bg: rgba(28, 28, 32, 0.78);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
       --radar-grid: rgba(255, 255, 255, 0.12);
       --radar-current: #e5e5e7;
-      --radar-current-fill: rgba(229, 229, 231, 0.16);
-      --radar-target: rgba(229, 229, 231, 0.45);
-      --radar-target-fill: rgba(229, 229, 231, 0.06);
+      --radar-current-fill: rgba(229, 229, 231, 0.18);
+      --radar-target: rgba(229, 229, 231, 0.65);
+      --radar-target-fill: rgba(229, 229, 231, 0.05);
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html.light {
       --bg: #f2f2f4;
       --bg-overlay: rgba(242, 242, 244, 0.78);
-      --surface: rgba(255, 255, 255, 0.78);
-      --surface-solid: #ffffff;
+      --surface: rgba(255, 255, 255, 0.80);
       --surface-2: rgba(229, 229, 234, 0.72);
       --border: rgba(0, 0, 0, 0.08);
       --text: #1c1c1e;
@@ -56,20 +52,17 @@
       --danger-soft: rgba(215, 0, 21, 0.10);
       --invert-bg: #1c1c1e;
       --invert-text: #f2f2f4;
-      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-bg: rgba(255, 255, 255, 0.82);
       --glass-border: rgba(255, 255, 255, 0.65);
       --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
       --radar-grid: rgba(0, 0, 0, 0.10);
       --radar-current: #1c1c1e;
-      --radar-current-fill: rgba(28, 28, 30, 0.14);
-      --radar-target: rgba(28, 28, 30, 0.42);
-      --radar-target-fill: rgba(28, 28, 30, 0.05);
+      --radar-current-fill: rgba(28, 28, 30, 0.16);
+      --radar-target: rgba(28, 28, 30, 0.55);
+      --radar-target-fill: rgba(28, 28, 30, 0.04);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -82,455 +75,185 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Custom Wallpaper Layer */
     .bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      position: fixed; inset: 0; z-index: -2;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
       transition: opacity 0.4s ease;
     }
 
     .bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
+      position: fixed; inset: 0; z-index: -1;
       background: var(--bg-overlay);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      transition: background 0.35s ease;
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     }
 
-    h1, h2, h3, .cal {
-      font-family: 'Cal Sans', 'Inter', sans-serif;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
+    h1, h2, h3, .cal { font-family: 'Cal Sans', 'Inter', sans-serif; letter-spacing: -0.02em; margin: 0; }
 
-    .app {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: calc(18px + env(safe-area-inset-top)) 16px 24px;
-    }
+    .app { max-width: 480px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 16px 24px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      transition: transform 0.25s var(--spring), background 0.3s ease, border-color 0.3s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 16px;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      transition: transform 0.25s var(--spring), background 0.3s ease;
     }
 
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 13px;
-      padding: 10px 14px;
-      font: 500 14px 'Inter', sans-serif;
-      cursor: pointer;
-      transition: transform 0.18s var(--spring), opacity 0.2s ease, background 0.2s ease;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 13px; padding: 10px 14px; font: 500 14px 'Inter', sans-serif;
+      cursor: pointer; transition: transform 0.18s var(--spring), opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-primary { background: var(--invert-bg); color: var(--invert-text); border-color: var(--invert-bg); font-weight: 600; }
+    .btn-danger { color: var(--danger); border-color: rgba(255, 69, 58, 0.30); background: var(--danger-soft); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+
+    .progress-track { width: 100%; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+    .progress-fill { height: 100%; background: var(--text); border-radius: 999px; transition: width 0.55s var(--spring); }
+
+    /* Streak flame badge + animation */
+    .streak-badge {
+      padding: 8px 13px; border-radius: 16px; text-align: center; position: relative; overflow: hidden;
+    }
+    .streak-badge.active-streak {
+      border-color: rgba(255, 159, 10, 0.45);
+      box-shadow: 0 0 18px rgba(255, 159, 10, 0.16);
+    }
+    .flame-wrap {
+      display: inline-flex; align-items: center; gap: 5px;
+      animation: flamePulse 1.8s ease-in-out infinite;
+      transform-origin: 50% 80%;
+    }
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1) rotate(-1deg); }
+      50% { transform: scale(1.08) rotate(1.5deg); }
     }
 
-    .btn:active {
-      transform: scale(0.95);
+    /* Compact calendar strip for current + previous days */
+    .cal-strip {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 14px 0;
     }
-
-    .btn-primary {
-      background: var(--invert-bg);
-      color: var(--invert-text);
-      border-color: var(--invert-bg);
-      font-weight: 600;
+    .cal-day {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      border-radius: 14px; padding: 8px 4px; text-align: center; cursor: pointer;
+      transition: transform 0.2s var(--spring), background 0.2s ease, color 0.2s ease;
     }
-
-    .btn-danger {
-      color: var(--danger);
-      border-color: rgba(255, 69, 58, 0.30);
-      background: var(--danger-soft);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 12px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--text);
-      border-radius: 999px;
-      transition: width 0.55s var(--spring);
-    }
-
-    .days-bar {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin: 16px 0;
-    }
-
-    .day-pill {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      border-radius: 14px;
-      padding: 10px 0;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: transform 0.22s var(--spring), background 0.25s ease, color 0.25s ease;
-    }
-
-    .day-pill:active {
-      transform: scale(0.92);
-    }
-
-    .day-pill.active {
-      background: var(--invert-bg);
-      color: var(--invert-text);
-      border-color: var(--invert-bg);
-      transform: translateY(-1px);
-    }
+    .cal-day .wd { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cal-day .num { font-size: 14px; font-weight: 600; margin-top: 2px; }
+    .cal-day.active { background: var(--invert-bg); color: var(--invert-text); border-color: var(--invert-bg); }
 
     .habit-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      margin-bottom: 10px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; margin-bottom: 10px; backdrop-filter: blur(18px);
       animation: itemIn 0.35s var(--spring) both;
-      transition: transform 0.22s var(--spring), border-color 0.2s ease, opacity 0.25s ease;
     }
-
-    .habit-item:active {
-      transform: scale(0.985);
-    }
-
     @keyframes itemIn {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
     @keyframes viewFade {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    .view-section {
-      animation: viewFade 0.32s var(--spring);
-    }
+    .view-section { animation: viewFade 0.32s var(--spring); }
 
     .check {
-      width: 25px;
-      height: 25px;
-      border-radius: 50%;
-      border: 1.5px solid var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      font-size: 13px;
-      font-weight: 700;
-      transition: transform 0.25s var(--spring), background 0.2s ease, border-color 0.2s ease;
+      width: 25px; height: 25px; border-radius: 50%; border: 1.5px solid var(--muted);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      flex-shrink: 0; font-size: 13px; font-weight: 700; transition: all 0.22s var(--spring);
     }
+    .check.done { background: var(--invert-bg); border-color: var(--invert-bg); color: var(--invert-text); }
 
-    .check.done {
-      background: var(--invert-bg);
-      border-color: var(--invert-bg);
-      color: var(--invert-text);
-      animation: popCheck 0.32s var(--spring);
-    }
-
-    @keyframes popCheck {
-      0% { transform: scale(0.75); }
-      60% { transform: scale(1.16); }
-      100% { transform: scale(1); }
-    }
-
-    .meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
+    .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .section-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin: 20px 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+      margin: 20px 0 10px; display: flex; align-items: center; justify-content: space-between;
     }
 
-    /* Glass Bottom Tabbar with Icons */
+    .pill {
+      display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); margin-top: 6px;
+    }
+
     .tabbar {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      max-width: 452px;
-      margin: 0 auto;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px;
-      z-index: 20;
+      position: fixed; left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom));
+      max-width: 452px; margin: 0 auto; background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 26px; backdrop-filter: blur(26px) saturate(160%); -webkit-backdrop-filter: blur(26px) saturate(160%);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; z-index: 20;
     }
-
     .tab {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font: 500 11px 'Inter', sans-serif;
-      cursor: pointer;
-      padding: 8px 4px;
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: color 0.25s ease, background 0.25s ease, transform 0.2s var(--spring);
+      background: transparent; border: none; color: var(--muted); font: 500 11px 'Inter', sans-serif;
+      cursor: pointer; padding: 8px 4px; border-radius: 18px; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; transition: all 0.22s var(--spring);
     }
-
-    .tab:active {
-      transform: scale(0.92);
-    }
-
-    .tab svg {
-      width: 21px;
-      height: 21px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transition: transform 0.25s var(--spring);
-    }
-
-    .tab.active {
-      color: var(--text);
-      background: var(--surface-2);
-      font-weight: 600;
-    }
-
-    .tab.active svg {
-      transform: translateY(-1px) scale(1.06);
-    }
+    .tab svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .tab.active { color: var(--text); background: var(--surface-2); font-weight: 600; }
 
     .fab {
-      position: fixed;
-      right: 20px;
-      bottom: calc(92px + env(safe-area-inset-bottom));
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: var(--invert-bg);
-      color: var(--invert-text);
-      border: none;
-      font-size: 26px;
-      line-height: 1;
-      cursor: pointer;
-      z-index: 25;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.32);
-      transition: transform 0.25s var(--spring), opacity 0.2s ease;
+      position: fixed; right: 20px; bottom: calc(92px + env(safe-area-inset-bottom));
+      width: 54px; height: 54px; border-radius: 50%; background: var(--invert-bg); color: var(--invert-text);
+      border: none; font-size: 26px; cursor: pointer; z-index: 25; transition: transform 0.25s var(--spring);
     }
-
-    .fab:active {
-      transform: scale(0.88) rotate(90deg);
-    }
+    .fab:active { transform: scale(0.88) rotate(90deg); }
 
     .hidden { display: none !important; }
 
-    /* Centered Glossy Glass Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.26s ease;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
     }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .modal {
-      width: 100%;
-      max-width: 420px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 28px;
-      padding: 22px 20px;
-      backdrop-filter: blur(32px) saturate(180%);
-      -webkit-backdrop-filter: blur(32px) saturate(180%);
-      box-shadow: var(--glass-shadow);
-      transform: scale(0.9) translateY(14px);
-      transition: transform 0.34s var(--spring), opacity 0.26s ease;
-      position: relative;
-      overflow: hidden;
+      width: 100%; max-width: 430px; max-height: 86vh; overflow-y: auto;
+      background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 28px;
+      padding: 22px 20px; backdrop-filter: blur(32px) saturate(180%); -webkit-backdrop-filter: blur(32px) saturate(180%);
+      box-shadow: var(--glass-shadow); transform: scale(0.92) translateY(12px);
+      transition: transform 0.3s var(--spring); position: relative;
     }
-
-    /* Subtle gloss highlight on top of modal */
     .modal::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-      pointer-events: none;
     }
+    .modal-backdrop.open .modal { transform: scale(1) translateY(0); }
 
-    .modal-backdrop.open .modal {
-      transform: scale(1) translateY(0);
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .input, .select, .textarea {
+      width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 13px; padding: 11px 12px; font: 400 14px 'Inter', sans-serif; outline: none;
     }
+    .textarea { min-height: 76px; resize: vertical; }
 
-    .field {
-      margin-bottom: 13px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .input, .select {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 12px;
-      font: 400 14px 'Inter', sans-serif;
-      outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .input:focus, .select:focus {
-      border-color: var(--text);
-    }
-
-    .day-chips, .diff-grid {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .diff-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
+    .diff-grid, .day-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .diff-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .chip {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--muted);
-      border-radius: 11px;
-      padding: 8px 11px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: transform 0.18s var(--spring), background 0.2s ease, color 0.2s ease;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      border-radius: 11px; padding: 8px 11px; font-size: 12px; cursor: pointer;
     }
-
-    .chip:active {
-      transform: scale(0.93);
-    }
-
-    .chip.selected {
-      background: var(--invert-bg);
-      color: var(--invert-text);
-      border-color: var(--invert-bg);
-      font-weight: 600;
-    }
+    .chip.selected { background: var(--invert-bg); color: var(--invert-text); border-color: var(--invert-bg); font-weight: 600; }
 
     .icon-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 11px;
-      width: 34px;
-      height: 34px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s var(--spring), background 0.2s ease;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 11px; width: 34px; height: 34px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
     }
+    .icon-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; }
 
-    .icon-btn:active {
-      transform: scale(0.86) rotate(-12deg);
-    }
+    .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--text); }
 
-    .icon-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--text);
-    }
+    .radar-legend { display: flex; justify-content: center; gap: 16px; font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
   </style>
 </head>
 <body>
   <div class="bg-layer" id="bgLayer"></div>
-  <div class="bg-overlay" id="bgOverlay"></div>
+  <div class="bg-overlay"></div>
 
   <div class="app">
     <div class="row" style="margin-bottom: 16px;">
@@ -538,14 +261,18 @@
         <h1 class="cal" style="font-size: 27px;" id="pageTitle">Dzień 1/90</h1>
         <div class="meta" id="accountLabel">Sezon 1 · Tryb gościa</div>
       </div>
-      <!-- STREAK badge in top-right (swapped with LVL) -->
-      <div class="card" style="padding: 8px 13px; border-radius: 15px; text-align: center;">
+      <div class="card streak-badge" id="streakCard">
         <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);">Streak</div>
-        <span class="cal" style="font-size: 16px;" id="streakBadge">0 dni</span>
+        <div class="flame-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="color:#ff9f0a;">
+            <path d="M12 2c.7 3.2-1.2 5.2-2.6 6.9-1.3 1.6-2.2 3-2.2 5a4.8 4.8 0 0 0 9.6 0c0-2.1-1-3.8-2.4-5.4-.5-.6-1-1.2-1.3-1.9 2.9 1.1 5.7 4.2 5.7 8.4A7 7 0 0 1 12 22a7 7 0 0 1-7-7c0-4.6 3.5-8.2 7-13z"/>
+          </svg>
+          <span class="cal" style="font-size: 16px;" id="streakBadge">0 dni</span>
+        </div>
       </div>
     </div>
 
-    <!-- TODAY / SEASON VIEW -->
+    <!-- SEASON / TODAY VIEW -->
     <section id="view-today" class="view-section">
       <div class="card">
         <div class="row">
@@ -553,7 +280,6 @@
             <div style="font-size: 13px; color: var(--muted);">Postęp poziomu</div>
             <div class="cal" style="font-size: 22px; margin-top: 2px;" id="xpLabel">0 / 100 XP</div>
           </div>
-          <!-- LVL inside the progress card (swapped with Streak) -->
           <div style="text-align: right;">
             <div style="font-size: 13px; color: var(--muted);">Poziom</div>
             <div class="cal" style="font-size: 22px; margin-top: 2px;" id="lvlLabel">LVL 1</div>
@@ -564,7 +290,8 @@
         </div>
       </div>
 
-      <div class="days-bar" id="daysBar"></div>
+      <!-- Mini calendar: today + previous days (no future browsing) -->
+      <div class="cal-strip" id="calStrip"></div>
 
       <div class="section-title">
         <span>Nawyki</span>
@@ -582,7 +309,7 @@
     <section id="view-goals" class="view-section hidden">
       <div class="section-title" style="margin-top: 4px;">
         <span>Twoje cele</span>
-        <button class="btn" onclick="openGoalModal()">+ Dodaj cel</button>
+        <button class="btn btn-sm" onclick="openGoalModal()">+ Dodaj cel</button>
       </div>
       <div id="goalsList"></div>
     </section>
@@ -590,23 +317,20 @@
     <!-- STATS VIEW -->
     <section id="view-stats" class="view-section hidden">
       <div class="card" style="text-align:center; padding: 18px; margin-bottom: 14px;">
-        <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px;">Aktualny stan</div>
-        <div style="display:flex; justify-content:center;">
-          <svg id="radarSvg" width="270" height="270" viewBox="0 0 280 280"></svg>
-        </div>
-      </div>
-
-      <div class="card" style="text-align:center; padding: 18px; margin-bottom: 14px;">
         <div class="row" style="margin-bottom: 8px;">
-          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);">Pajęczyna celu</div>
-          <button class="btn" style="padding: 6px 10px; font-size: 12px;" onclick="openTargetModal()">Ustaw cel</button>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);">Stan vs Cel</div>
+          <button class="btn btn-sm" onclick="openTargetModal()">Ustaw cel</button>
         </div>
         <div style="display:flex; justify-content:center;">
-          <svg id="targetRadarSvg" width="270" height="270" viewBox="0 0 280 280"></svg>
+          <svg id="overlayRadarSvg" width="290" height="290" viewBox="0 0 290 290"></svg>
+        </div>
+        <div class="radar-legend">
+          <span><i class="legend-dot" style="background:var(--radar-current);"></i>Aktualny stan</span>
+          <span><i class="legend-dot" style="border:1.5px dashed var(--radar-target); background:transparent;"></i>Cel (brakuje w opisie)</span>
         </div>
       </div>
 
-      <div class="section-title"><span>Atrybuty</span></div>
+      <div class="section-title"><span>Atrybuty i braki do celu</span></div>
       <div id="attrsList"></div>
     </section>
 
@@ -624,7 +348,7 @@
 
       <div class="card" style="margin-bottom: 12px;">
         <div style="font-weight: 600; margin-bottom: 6px;">Tło aplikacji</div>
-        <div class="meta" style="margin-bottom: 10px;">Ustaw własny obrazek (np. szachy You vs You) z pliku lub linku.</div>
+        <div class="meta" style="margin-bottom: 10px;">Ustaw własny obrazek (np. szachy You vs You).</div>
         <div class="row" style="margin-bottom: 8px;">
           <label class="btn" style="flex:1; text-align:center;">
             Wybierz plik
@@ -639,21 +363,20 @@
       </div>
 
       <div class="card" style="margin-bottom: 12px;">
-        <div style="font-weight: 600; margin-bottom: 6px;">Sezon</div>
-        <div class="meta" style="margin-bottom: 10px;">Ustaw dzień startu i długość sezonu (np. 90 dni).</div>
-        <div class="row">
-          <input class="input" type="number" id="seasonLengthInput" min="7" max="365" value="90" style="width:110px;" />
-          <button class="btn" style="flex:1;" onclick="saveSeasonLength()">Zapisz długość</button>
-          <button class="btn btn-danger" onclick="resetSeason()">Od dnia 1</button>
-        </div>
+        <div style="font-weight: 600; margin-bottom: 4px;">Sezon (stałe 90 dni)</div>
+        <div class="meta" id="seasonInfo" style="margin-bottom: 10px;">Długość sezonu jest stała.</div>
+        <button class="btn btn-danger" style="width:100%;" onclick="resetSeason()">Zacznij nowy sezon od dnia 1</button>
       </div>
 
       <div class="card" style="margin-bottom: 12px;">
-        <div style="font-weight: 600; margin-bottom: 6px;">Konto (opcjonalne)</div>
-        <div class="meta" id="accountStatus" style="margin-bottom: 12px;">Dane zapisują się lokalnie na urządzeniu.</div>
+        <div style="font-weight: 600; margin-bottom: 6px;">Konto (e-mail)</div>
+        <div class="meta" id="accountStatus" style="margin-bottom: 10px;">Tryb gościa — dane zapisują się lokalnie.</div>
+        <div class="field">
+          <input class="input" type="email" id="accountEmailInput" placeholder="twoj@email.com" />
+        </div>
         <div class="row">
-          <input class="input" id="accountNameInput" placeholder="Twoja nazwa użytkownika" />
-          <button class="btn btn-primary" onclick="saveAccount()">Zapisz</button>
+          <input class="input" id="accountNameInput" placeholder="Nazwa użytkownika (opcjonalnie)" />
+          <button class="btn btn-primary" onclick="saveAccount()">Zapisz konto</button>
         </div>
       </div>
 
@@ -669,7 +392,6 @@
 
   <button class="fab" id="fabBtn" onclick="openHabitModal()">+</button>
 
-  <!-- ICON NAVIGATION BAR -->
   <nav class="tabbar">
     <button class="tab active" data-tab="today" onclick="switchTab('today')">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -689,27 +411,25 @@
     </button>
   </nav>
 
-  <!-- HABIT MODAL (CENTERED + GLOSS) -->
+  <!-- HABIT MODAL -->
   <div class="modal-backdrop" id="habitModal" onclick="backdropClose(event, 'habitModal')">
     <div class="modal">
       <div class="row" style="margin-bottom: 14px;">
         <h2 class="cal" style="font-size: 22px;" id="habitModalTitle">Nowy nawyk</h2>
-        <button class="icon-btn" onclick="closeModal('habitModal')">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+        <button class="icon-btn" onclick="closeModal('habitModal')">✕</button>
       </div>
       <div class="field">
         <label>Typ</label>
         <select class="select" id="hType" onchange="toggleHabitTypeUI()">
           <option value="build">Nawyk do budowania</option>
-          <option value="quit">Quit Habit (rzucanie)</option>
+          <option value="quit">Quit Habit (rzucanie — osobny XP)</option>
         </select>
       </div>
       <div class="field">
         <label>Nazwa</label>
         <input class="input" id="hName" placeholder="np. Czytanie 20 min / Doomscrolling" />
       </div>
-      <div class="field">
+      <div class="field" id="hAttrField">
         <label>Atrybut</label>
         <select class="select" id="hAttr">
           <option>Praca</option>
@@ -717,7 +437,6 @@
           <option>Inteligencja</option>
           <option>Dyscyplina</option>
           <option>Kreatywność</option>
-          <option>Cele</option>
         </select>
       </div>
       <div class="field">
@@ -735,35 +454,41 @@
     </div>
   </div>
 
-  <!-- GOAL MODAL (CENTERED + GLOSS) -->
+  <!-- GOAL MODAL (CREATE + EDIT + NOTES + PLAN + SUMMARY) -->
   <div class="modal-backdrop" id="goalModal" onclick="backdropClose(event, 'goalModal')">
     <div class="modal">
       <div class="row" style="margin-bottom: 14px;">
-        <h2 class="cal" style="font-size: 22px;">Nowy cel</h2>
-        <button class="icon-btn" onclick="closeModal('goalModal')">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+        <h2 class="cal" style="font-size: 22px;" id="goalModalTitle">Nowy cel</h2>
+        <button class="icon-btn" onclick="closeModal('goalModal')">✕</button>
       </div>
       <div class="field">
         <label>Nazwa celu</label>
         <input class="input" id="gName" placeholder="np. Ukończyć projekt" />
       </div>
       <div class="field">
-        <label>Atrybut</label>
-        <select class="select" id="gAttr">
-          <option>Cele</option>
-          <option>Praca</option>
-          <option>Siła</option>
-          <option>Inteligencja</option>
-          <option>Dyscyplina</option>
-          <option>Kreatywność</option>
-        </select>
+        <label>Termin osiągnięcia</label>
+        <input class="input" type="date" id="gDeadline" />
       </div>
       <div class="field">
-        <label>Trudność celu</label>
+        <label>Trudność celu (kategoria: Cele)</label>
         <div class="diff-grid" id="gDiffGrid"></div>
       </div>
-      <button class="btn btn-primary" style="width:100%; margin-top: 10px;" onclick="saveGoal()">Dodaj cel</button>
+      <div class="field">
+        <label>Plan działania</label>
+        <textarea class="textarea" id="gPlan" placeholder="Kroki do wykonania..."></textarea>
+      </div>
+      <div class="field">
+        <label>Notatki odnośnie celu</label>
+        <textarea class="textarea" id="gNotes" placeholder="Przemyślenia, postępy..."></textarea>
+      </div>
+      <div class="field">
+        <label>Podsumowanie po osiągnięciu</label>
+        <textarea class="textarea" id="gSummary" placeholder="Co udało się osiągnąć i wnioski..."></textarea>
+      </div>
+      <div class="row" style="margin-top: 10px;">
+        <button class="btn btn-danger hidden" id="gDeleteBtn" onclick="deleteEditingGoal()">Usuń</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="saveGoal()">Zapisz cel</button>
+      </div>
     </div>
   </div>
 
@@ -772,9 +497,7 @@
     <div class="modal">
       <div class="row" style="margin-bottom: 14px;">
         <h2 class="cal" style="font-size: 22px;">Cel atrybutów</h2>
-        <button class="icon-btn" onclick="closeModal('targetModal')">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+        <button class="icon-btn" onclick="closeModal('targetModal')">✕</button>
       </div>
       <div id="targetSliders"></div>
       <button class="btn btn-primary" style="width:100%; margin-top: 12px;" onclick="saveTargetAttrs()">Zapisz cel</button>
@@ -782,38 +505,43 @@
   </div>
 
   <script>
-    const STORE_KEY = 'scutum_rpg_v2';
-    const DAYS = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'];
-    const ATTRS = ['Praca', 'Siła', 'Inteligencja', 'Dyscyplina', 'Kreatywność', 'Cele'];
-
+    const STORE_KEY = 'scutum_rpg_v3';
+    const SEASON_LENGTH = 90;
+    const ATTRS = ['Praca', 'Siła', 'Inteligencja', 'Dyscyplina', 'Kreatywność'];
     const DIFFICULTIES = [
-      { id: 'easy', label: 'Łatwy', xp: 10, quitXp: 5, goalXp: 30 },
-      { id: 'medium', label: 'Średni', xp: 20, quitXp: 10, goalXp: 60 },
-      { id: 'hard', label: 'Trudny', xp: 35, quitXp: 20, goalXp: 100 },
-      { id: 'extreme', label: 'Ekstremalny', xp: 50, quitXp: 30, goalXp: 150 }
+      { id: 'easy', label: 'Łatwy', xp: 10, quitXp: 5, goalXp: 40 },
+      { id: 'medium', label: 'Średni', xp: 20, quitXp: 10, goalXp: 80 },
+      { id: 'hard', label: 'Trudny', xp: 35, quitXp: 20, goalXp: 130 },
+      { id: 'extreme', label: 'Ekstremalny', xp: 50, quitXp: 30, goalXp: 200 }
     ];
+    const DAYS = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'];
 
     const defaultState = {
       theme: 'dark',
-      account: '',
+      accountName: '',
+      accountEmail: '',
       totalXp: 0,
+      goalsXp: 0,
       seasonStart: Date.now(),
-      seasonLength: 90,
       bgImage: '',
-      selectedDay: (new Date().getDay() + 6) % 7,
-      targetAttrs: { Praca: 200, Siła: 200, Inteligencja: 200, Dyscyplina: 200, Kreatywność: 150, Cele: 200 },
+      selectedDateKey: new Date().toISOString().slice(0, 10),
+      targetAttrs: { Praca: 200, Siła: 200, Inteligencja: 200, Dyscyplina: 200, Kreatywność: 150 },
       habits: [
         { id: '1', type: 'build', name: 'Trening siłowy', attr: 'Siła', difficulty: 'hard', xp: 35, days: [0,2,4], doneDates: {} },
         { id: '2', type: 'build', name: 'Głęboka praca 60 min', attr: 'Praca', difficulty: 'medium', xp: 20, days: [0,1,2,3,4], doneDates: {} },
-        { id: '3', type: 'quit', name: 'Doomscrolling', attr: 'Dyscyplina', difficulty: 'medium', xp: 10, startDate: Date.now() - 3 * 86400000 }
+        { id: '3', type: 'quit', name: 'Doomscrolling', difficulty: 'medium', xp: 10, startDate: Date.now() - 3 * 86400000 }
       ],
       goals: [
-        { id: 'g1', name: 'Utrzymać 7 dni bez wpadek', attr: 'Cele', difficulty: 'medium', xp: 60, done: false }
+        {
+          id: 'g1', name: 'Utrzymać 7 dni bez wpadek', deadline: '', difficulty: 'medium', xp: 80,
+          plan: 'Wyłączyć powiadomienia po 21:00', notes: '', summary: '', done: false
+        }
       ]
     };
 
     let state = loadState();
     let editingHabitId = null;
+    let editingGoalId = null;
     let modalDays = [0,1,2,3,4,5,6];
     let modalDiff = 'medium';
     let goalDiff = 'medium';
@@ -824,51 +552,46 @@
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
-        return {
-          ...defaultState,
-          ...parsed,
-          targetAttrs: { ...defaultState.targetAttrs, ...(parsed.targetAttrs || {}) }
-        };
+        const cleanTargets = {};
+        ATTRS.forEach(a => cleanTargets[a] = (parsed.targetAttrs && parsed.targetAttrs[a]) || defaultState.targetAttrs[a]);
+        return { ...defaultState, ...parsed, targetAttrs: cleanTargets };
       } catch {
         return structuredClone(defaultState);
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+    function dateKeyFromOffset(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
     }
 
-    function todayKey() {
-      return new Date().toISOString().slice(0, 10);
-    }
+    function todayKey() { return dateKeyFromOffset(0); }
 
     function getSeasonDay() {
-      const start = state.seasonStart || Date.now();
-      const diff = Math.floor((Date.now() - start) / 86400000) + 1;
-      return Math.max(1, Math.min(state.seasonLength || 90, diff));
+      const diff = Math.floor((Date.now() - (state.seasonStart || Date.now())) / 86400000) + 1;
+      return Math.max(1, Math.min(SEASON_LENGTH, diff));
     }
 
     function getQuitStats(h) {
       const elapsedMs = Math.max(0, Date.now() - (h.startDate || Date.now()));
       const days = Math.floor(elapsedMs / 86400000);
       const hours = Math.floor((elapsedMs % 86400000) / 3600000);
-      const earnedXp = days * h.xp;
-      return { days, hours, earnedXp };
+      return { days, hours, earnedXp: days * h.xp };
     }
 
     function computeTotalXp() {
       let quitXp = 0;
-      state.habits.filter(h => h.type === 'quit').forEach(h => {
-        quitXp += getQuitStats(h).earnedXp;
-      });
-      return Math.max(0, state.totalXp + quitXp);
+      state.habits.filter(h => h.type === 'quit').forEach(h => quitXp += getQuitStats(h).earnedXp);
+      return Math.max(0, state.totalXp + state.goalsXp + quitXp);
     }
 
     function computeStreak() {
       const q = state.habits.filter(h => h.type === 'quit');
       const maxQuit = q.length ? Math.max(...q.map(h => getQuitStats(h).days)) : 0;
-      const tKey = todayKey();
-      const anyToday = state.habits.some(h => h.type === 'build' && h.doneDates && h.doneDates[tKey]);
+      const anyToday = state.habits.some(h => h.type === 'build' && h.doneDates && h.doneDates[todayKey()]);
       return Math.max(maxQuit, anyToday ? 1 : 0);
     }
 
@@ -876,15 +599,10 @@
       const scores = {};
       ATTRS.forEach(a => scores[a] = 0);
       state.habits.forEach(h => {
-        if (h.type === 'build') {
+        if (h.type === 'build' && ATTRS.includes(h.attr)) {
           const count = Object.values(h.doneDates || {}).filter(Boolean).length;
-          scores[h.attr] = (scores[h.attr] || 0) + count * h.xp;
-        } else {
-          scores[h.attr] = (scores[h.attr] || 0) + getQuitStats(h).earnedXp;
+          scores[h.attr] += count * h.xp;
         }
-      });
-      state.goals.forEach(g => {
-        if (g.done) scores[g.attr] = (scores[g.attr] || 0) + g.xp;
       });
       return scores;
     }
@@ -892,9 +610,6 @@
     function applyThemeAndBg() {
       document.documentElement.classList.toggle('light', state.theme === 'light');
       document.getElementById('themeToggleBtn').textContent = state.theme === 'light' ? 'Ciemny' : 'Jasny';
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', state.theme === 'light' ? '#f2f2f4' : '#111113');
-
       const bgLayer = document.getElementById('bgLayer');
       if (state.bgImage) {
         bgLayer.style.backgroundImage = `url("${state.bgImage}")`;
@@ -905,120 +620,82 @@
       }
     }
 
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      saveState();
-      applyThemeAndBg();
-      renderRadars();
-    }
-
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyThemeAndBg(); renderOverlayRadar(); }
     function handleBgUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.bgImage = reader.result;
-        saveState();
-        applyThemeAndBg();
-      };
-      reader.readAsDataURL(file);
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { state.bgImage = r.result; saveState(); applyThemeAndBg(); }; r.readAsDataURL(f);
     }
-
-    function applyBgUrl() {
-      const url = document.getElementById('bgUrlInput').value.trim();
-      if (!url) return;
-      state.bgImage = url;
-      saveState();
-      applyThemeAndBg();
-    }
-
-    function clearBg() {
-      state.bgImage = '';
-      document.getElementById('bgUrlInput').value = '';
-      saveState();
-      applyThemeAndBg();
-    }
-
-    function saveSeasonLength() {
-      const len = Math.max(7, Math.min(365, parseInt(document.getElementById('seasonLengthInput').value || '90', 10)));
-      state.seasonLength = len;
-      saveState();
-      render();
-    }
-
-    function resetSeason() {
-      if (!confirm('Zacząć sezon od dnia 1?')) return;
-      state.seasonStart = Date.now();
-      saveState();
-      render();
-    }
+    function applyBgUrl() { const u = document.getElementById('bgUrlInput').value.trim(); if (!u) return; state.bgImage = u; saveState(); applyThemeAndBg(); }
+    function clearBg() { state.bgImage = ''; document.getElementById('bgUrlInput').value = ''; saveState(); applyThemeAndBg(); }
+    function resetSeason() { if (!confirm('Rozpocząć nowy 90-dniowy sezon od dnia 1?')) return; state.seasonStart = Date.now(); saveState(); render(); }
 
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('section[id^="view-"]').forEach(el => el.classList.add('hidden'));
-      const target = document.getElementById('view-' + tab);
-      target.classList.remove('hidden');
-      target.style.animation = 'none';
-      target.offsetHeight; // reflow
-      target.style.animation = '';
-
+      const el = document.getElementById('view-' + tab);
+      el.classList.remove('hidden');
+      el.style.animation = 'none'; el.offsetHeight; el.style.animation = '';
       document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.getElementById('fabBtn').classList.toggle('hidden', tab !== 'today');
-      updateHeaderTitle();
-      if (tab === 'stats') renderRadars();
+      updateTitle();
+      if (tab === 'stats') renderOverlayRadar();
     }
 
-    function updateHeaderTitle() {
-      const sDay = getSeasonDay();
-      const sLen = state.seasonLength || 90;
-      const titles = {
-        today: `Dzień ${sDay}/${sLen}`,
-        goals: 'Cele',
-        stats: 'Statystyki',
-        settings: 'Ustawienia'
-      };
-      document.getElementById('pageTitle').textContent = titles[currentTab] || `Dzień ${sDay}/${sLen}`;
+    function updateTitle() {
+      const map = { today: `Dzień ${getSeasonDay()}/${SEASON_LENGTH}`, goals: 'Cele', stats: 'Statystyki', settings: 'Ustawienia' };
+      document.getElementById('pageTitle').textContent = map[currentTab];
     }
 
-    function diffLabelOf(h) {
-      const found = DIFFICULTIES.find(d => d.id === h.difficulty);
-      return found ? found.label : 'Średni';
+    function diffLabelOf(item) {
+      const d = DIFFICULTIES.find(x => x.id === item.difficulty);
+      return d ? d.label : 'Średni';
     }
 
     function render() {
       applyThemeAndBg();
-      updateHeaderTitle();
-      document.getElementById('accountLabel').textContent = state.account ? `Sezon 1 · ${state.account}` : 'Sezon 1 · Tryb gościa';
-      document.getElementById('accountNameInput').value = state.account || '';
-      document.getElementById('seasonLengthInput').value = state.seasonLength || 90;
-      document.getElementById('accountStatus').textContent = state.account
-        ? `Zalogowano lokalnie jako ${state.account}.`
-        : 'Dane zapisują się lokalnie na urządzeniu.';
+      updateTitle();
+
+      const labelAcc = state.accountEmail ? `${state.accountName || 'Konto'} · ${state.accountEmail}` : 'Tryb gościa';
+      document.getElementById('accountLabel').textContent = `Sezon 1 · ${labelAcc}`;
+      document.getElementById('accountEmailInput').value = state.accountEmail || '';
+      document.getElementById('accountNameInput').value = state.accountName || '';
+      document.getElementById('accountStatus').textContent = state.accountEmail
+        ? `Przypisano konto: ${state.accountEmail} (lokalny profil).`
+        : 'Tryb gościa — dane zapisują się lokalnie.';
+      document.getElementById('seasonInfo').textContent = `Aktywny dzień: ${getSeasonDay()}/${SEASON_LENGTH} (długość stała).`;
+
+      const streak = computeStreak();
+      document.getElementById('streakBadge').textContent = `${streak} dni`;
+      document.getElementById('streakCard').classList.toggle('active-streak', streak > 0);
 
       const xp = computeTotalXp();
       const lvl = Math.floor(xp / 100) + 1;
       const inLvl = xp % 100;
-      document.getElementById('streakBadge').textContent = `${computeStreak()} dni`;
       document.getElementById('lvlLabel').textContent = `LVL ${lvl}`;
-      document.getElementById('xpLabel').textContent = `${inLvl} / 100 XP`;
+      document.getElementById('xpLabel').textContent = `${inLvl} / 100 XP · Cele: ${state.goalsXp} XP`;
       document.getElementById('xpFill').style.width = `${inLvl}%`;
 
-      // Days bar
-      document.getElementById('daysBar').innerHTML = DAYS.map((d, i) =>
-        `<button class="day-pill ${state.selectedDay === i ? 'active' : ''}" onclick="selectDay(${i})">${d}</button>`
-      ).join('');
+      // Mini calendar strip: today and 4 previous days only
+      const offsets = [-4, -3, -2, -1, 0];
+      document.getElementById('calStrip').innerHTML = offsets.map(off => {
+        const d = new Date(); d.setDate(d.getDate() + off);
+        const key = d.toISOString().slice(0, 10);
+        const wd = DAYS[(d.getDay() + 6) % 7];
+        const active = state.selectedDateKey === key;
+        return `<button class="cal-day ${active ? 'active' : ''}" onclick="selectDate('${key}')"><div class="wd">${off === 0 ? 'Dziś' : wd}</div><div class="num">${d.getDate()}</div></button>`;
+      }).join('');
 
-      // Build habits
-      const tKey = todayKey();
-      const buildHabits = state.habits.filter(h => h.type === 'build' && h.days.includes(state.selectedDay));
-      const doneCount = buildHabits.filter(h => h.doneDates && h.doneDates[tKey]).length;
+      const selDate = new Date(state.selectedDateKey + 'T12:00:00');
+      const selWeekday = (selDate.getDay() + 6) % 7;
+      const buildHabits = state.habits.filter(h => h.type === 'build' && h.days.includes(selWeekday));
+      const doneCount = buildHabits.filter(h => h.doneDates && h.doneDates[state.selectedDateKey]).length;
       document.getElementById('todayCount').textContent = `${doneCount}/${buildHabits.length}`;
 
       document.getElementById('habitsList').innerHTML = buildHabits.length
-        ? buildHabits.map((h, idx) => {
-            const done = !!(h.doneDates && h.doneDates[tKey]);
+        ? buildHabits.map(h => {
+            const done = !!(h.doneDates && h.doneDates[state.selectedDateKey]);
             return `
-              <div class="habit-item" style="animation-delay:${idx * 35}ms;">
+              <div class="habit-item">
                 <div style="display:flex; align-items:center; gap:12px; flex:1; cursor:pointer;" onclick="toggleHabit('${h.id}')">
                   <div class="check ${done ? 'done' : ''}">${done ? '✓' : ''}</div>
                   <div>
@@ -1026,201 +703,155 @@
                     <div class="meta">${h.attr} · ${diffLabelOf(h)} · +${h.xp} XP</div>
                   </div>
                 </div>
-                <button class="icon-btn" onclick="openHabitModal('${h.id}')" title="Edytuj">
-                  <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                </button>
+                <button class="icon-btn" onclick="openHabitModal('${h.id}')">✎</button>
               </div>
             `;
           }).join('')
         : `<div class="card meta">Brak nawyków na ten dzień.</div>`;
 
-      // Quit habits
+      // Quit habits (no attribute)
       const quitHabits = state.habits.filter(h => h.type === 'quit');
       document.getElementById('quitList').innerHTML = quitHabits.length
-        ? quitHabits.map((h, idx) => {
+        ? quitHabits.map(h => {
             const st = getQuitStats(h);
             return `
-              <div class="habit-item" style="animation-delay:${idx * 40}ms;">
+              <div class="habit-item">
                 <div style="flex:1;">
                   <div style="font-weight:600;">${h.name}</div>
-                  <div class="meta">${st.days} dni, ${st.hours} godz. · ${h.attr} · +${st.earnedXp} XP (${diffLabelOf(h)})</div>
+                  <div class="meta">${st.days} dni, ${st.hours} godz. · +${st.earnedXp} XP (${diffLabelOf(h)})</div>
                 </div>
-                <div style="display:flex; gap:6px; align-items:center;">
-                  <button class="btn btn-danger" style="padding:7px 11px; font-size:12px;" onclick="relapseHabit('${h.id}')">Wpadka</button>
-                  <button class="icon-btn" onclick="openHabitModal('${h.id}')" title="Edytuj">
-                    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                  </button>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-danger btn-sm" onclick="relapseHabit('${h.id}')">Wpadka</button>
+                  <button class="icon-btn" onclick="openHabitModal('${h.id}')">✎</button>
                 </div>
               </div>
             `;
           }).join('')
         : `<div class="card meta">Brak nawyków do rzucenia.</div>`;
 
-      // Goals
+      // Goals with plan, notes, summary & deadline
       document.getElementById('goalsList').innerHTML = state.goals.length
-        ? state.goals.map((g, idx) => `
-            <div class="habit-item" style="animation-delay:${idx * 35}ms;">
-              <div style="display:flex; align-items:center; gap:12px; flex:1; cursor:pointer;" onclick="toggleGoal('${g.id}')">
-                <div class="check ${g.done ? 'done' : ''}">${g.done ? '✓' : ''}</div>
-                <div>
+        ? state.goals.map(g => `
+            <div class="habit-item" style="align-items:flex-start;">
+              <div style="display:flex; align-items:flex-start; gap:12px; flex:1; cursor:pointer;" onclick="toggleGoal('${g.id}')">
+                <div class="check ${g.done ? 'done' : ''}" style="margin-top:2px;">${g.done ? '✓' : ''}</div>
+                <div style="flex:1;">
                   <div style="font-weight:600; ${g.done ? 'text-decoration:line-through; color:var(--muted);' : ''}">${g.name}</div>
-                  <div class="meta">${g.attr} · ${diffLabelOf(g)} · +${g.xp} XP</div>
+                  <div class="meta">Cele · ${diffLabelOf(g)} · +${g.xp} XP${g.deadline ? ' · Do: ' + g.deadline : ''}</div>
+                  ${g.plan ? `<div class="pill">Plan: ${g.plan}</div>` : ''}
+                  ${g.notes ? `<div class="pill">Notatki: ${g.notes}</div>` : ''}
+                  ${g.done && g.summary ? `<div class="pill">Podsumowanie: ${g.summary}</div>` : ''}
                 </div>
               </div>
-              <button class="icon-btn" onclick="deleteGoal('${g.id}')" title="Usuń">
-                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
+              <button class="icon-btn" onclick="openGoalModal('${g.id}')">✎</button>
             </div>
           `).join('')
-        : `<div class="card meta">Brak celów. Dodaj pierwszy cel powyżej.</div>`;
+        : `<div class="card meta">Brak celów.</div>`;
 
-      // Attrs list
+      // Attributes & missing XP to target
       const scores = computeAttrScores();
-      document.getElementById('attrsList').innerHTML = ATTRS.map(a => `
-        <div class="habit-item">
-          <div>
-            <div style="font-weight:600;">${a}</div>
-            <div class="meta">Cel: ${state.targetAttrs[a] || 100} XP</div>
+      document.getElementById('attrsList').innerHTML = ATTRS.map(a => {
+        const cur = scores[a] || 0;
+        const tgt = state.targetAttrs[a] || 150;
+        const left = Math.max(0, tgt - cur);
+        return `
+          <div class="habit-item">
+            <div>
+              <div style="font-weight:600;">${a}</div>
+              <div class="meta">Cel: ${tgt} XP · Brakuje: ${left} XP</div>
+            </div>
+            <div class="cal" style="font-size:16px;">${cur} XP</div>
           </div>
-          <div class="cal" style="font-size:16px;">${scores[a] || 0} XP</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
-      renderRadars();
+      renderOverlayRadar();
     }
 
-    function drawRadar(svgId, valuesObj, maxScale, isDashed = false) {
-      const svg = document.getElementById(svgId);
+    function renderOverlayRadar() {
+      const svg = document.getElementById('overlayRadarSvg');
       if (!svg) return;
-      const cx = 140, cy = 140, r = 92;
-      const styles = getComputedStyle(document.documentElement);
-      const strokeGrid = styles.getPropertyValue('--radar-grid').trim();
-      const strokeMain = isDashed ? styles.getPropertyValue('--radar-target').trim() : styles.getPropertyValue('--radar-current').trim();
-      const fillMain = isDashed ? styles.getPropertyValue('--radar-target-fill').trim() : styles.getPropertyValue('--radar-current-fill').trim();
-      const textCol = styles.getPropertyValue('--text').trim();
+      const cx = 145, cy = 145, r = 92;
+      const scores = computeAttrScores();
+      const maxVal = Math.max(100, ...Object.values(scores), ...Object.values(state.targetAttrs));
+      const st = getComputedStyle(document.documentElement);
+      const grid = st.getPropertyValue('--radar-grid').trim();
+      const curStroke = st.getPropertyValue('--radar-current').trim();
+      const curFill = st.getPropertyValue('--radar-current-fill').trim();
+      const tgtStroke = st.getPropertyValue('--radar-target').trim();
+      const tgtFill = st.getPropertyValue('--radar-target-fill').trim();
+      const textCol = st.getPropertyValue('--text').trim();
 
       let html = '';
-      [0.25, 0.5, 0.75, 1].forEach(level => {
+      [0.25, 0.5, 0.75, 1].forEach(lvl => {
         const pts = ATTRS.map((_, i) => {
           const ang = (Math.PI * 2 / ATTRS.length) * i - Math.PI / 2;
-          return `${cx + Math.cos(ang) * r * level},${cy + Math.sin(ang) * r * level}`;
+          return `${cx + Math.cos(ang)*r*lvl},${cy + Math.sin(ang)*r*lvl}`;
         }).join(' ');
-        html += `<polygon points="${pts}" fill="none" stroke="${strokeGrid}" stroke-width="1"/>`;
+        html += `<polygon points="${pts}" fill="none" stroke="${grid}" stroke-width="1"/>`;
       });
 
-      const dataPts = ATTRS.map((a, i) => {
+      const curPts = [];
+      const tgtPts = [];
+      ATTRS.forEach((a, i) => {
         const ang = (Math.PI * 2 / ATTRS.length) * i - Math.PI / 2;
-        const val = Math.max(0.08, Math.min(1, (valuesObj[a] || 0) / maxScale));
-        const x = cx + Math.cos(ang) * r * val;
-        const y = cy + Math.sin(ang) * r * val;
-        const lx = cx + Math.cos(ang) * (r + 25);
-        const ly = cy + Math.sin(ang) * (r + 25);
-        html += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(ang)*r}" y2="${cy + Math.sin(ang)*r}" stroke="${strokeGrid}" stroke-width="1"/>`;
-        html += `<text x="${lx}" y="${ly}" fill="${textCol}" font-size="11" font-family="Inter, sans-serif" text-anchor="middle" dominant-baseline="middle">${a}</text>`;
-        return `${x},${y}`;
-      }).join(' ');
+        const cRatio = Math.max(0.06, Math.min(1, (scores[a] || 0) / maxVal));
+        const tRatio = Math.max(0.06, Math.min(1, (state.targetAttrs[a] || 100) / maxVal));
+        curPts.push(`${cx + Math.cos(ang)*r*cRatio},${cy + Math.sin(ang)*r*cRatio}`);
+        tgtPts.push(`${cx + Math.cos(ang)*r*tRatio},${cy + Math.sin(ang)*r*tRatio}`);
 
-      html += `<polygon points="${dataPts}" fill="${fillMain}" stroke="${strokeMain}" stroke-width="2" ${isDashed ? 'stroke-dasharray="6 4"' : ''}/>`;
+        const lx = cx + Math.cos(ang)*(r + 30);
+        const ly = cy + Math.sin(ang)*(r + 30);
+        html += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(ang)*r}" y2="${cy + Math.sin(ang)*r}" stroke="${grid}" stroke-width="1"/>`;
+        html += `<text x="${lx}" y="${ly}" fill="${textCol}" font-size="11" font-family="Inter, sans-serif" text-anchor="middle" dominant-baseline="middle">${a}</text>`;
+      });
+
+      html += `<polygon points="${tgtPts.join(' ')}" fill="${tgtFill}" stroke="${tgtStroke}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+      html += `<polygon points="${curPts.join(' ')}" fill="${curFill}" stroke="${curStroke}" stroke-width="2.2"/>`;
       svg.innerHTML = html;
     }
 
-    function renderRadars() {
-      const scores = computeAttrScores();
-      const maxScale = Math.max(100, ...Object.values(scores), ...Object.values(state.targetAttrs));
-      drawRadar('radarSvg', scores, maxScale, false);
-      drawRadar('targetRadarSvg', state.targetAttrs, maxScale, true);
-    }
-
-    function selectDay(i) {
-      state.selectedDay = i;
-      saveState();
-      render();
-    }
+    function selectDate(key) { state.selectedDateKey = key; saveState(); render(); }
 
     function toggleHabit(id) {
-      const h = state.habits.find(x => x.id === id);
-      if (!h) return;
-      const tKey = todayKey();
+      const h = state.habits.find(x => x.id === id); if (!h) return;
       h.doneDates = h.doneDates || {};
-      if (h.doneDates[tKey]) {
-        delete h.doneDates[tKey];
+      if (h.doneDates[state.selectedDateKey]) {
+        delete h.doneDates[state.selectedDateKey];
         state.totalXp = Math.max(0, state.totalXp - h.xp);
       } else {
-        h.doneDates[tKey] = true;
+        h.doneDates[state.selectedDateKey] = true;
         state.totalXp += h.xp;
       }
-      saveState();
-      render();
+      saveState(); render();
     }
 
     function relapseHabit(id) {
-      const h = state.habits.find(x => x.id === id);
-      if (!h) return;
+      const h = state.habits.find(x => x.id === id); if (!h) return;
       const st = getQuitStats(h);
       const penalty = Math.floor(st.earnedXp / 2);
-      if (!confirm(`Odnotować wpadkę dla „${h.name}”? Zostanie odjęte ${penalty} XP (połowa z ${st.earnedXp} XP).`)) return;
+      if (!confirm(`Wpadka dla „${h.name}”? Cofnie ${penalty} XP.`)) return;
       state.totalXp = Math.max(0, state.totalXp - penalty);
       h.startDate = Date.now();
-      saveState();
-      render();
+      saveState(); render();
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function backdropClose(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
 
     function renderDiffGrid() {
       const isQuit = document.getElementById('hType').value === 'quit';
-      document.getElementById('hDiffGrid').innerHTML = DIFFICULTIES.map(d => {
-        const xpVal = isQuit ? d.quitXp : d.xp;
-        const unit = isQuit ? 'XP/dzień' : 'XP';
-        return `<button type="button" class="chip ${modalDiff === d.id ? 'selected' : ''}" onclick="selectDiff('${d.id}')">${d.label} · ${xpVal} ${unit}</button>`;
-      }).join('');
-    }
-
-    function selectDiff(id) {
-      modalDiff = id;
-      renderDiffGrid();
-    }
-
-    function renderGoalDiffGrid() {
-      document.getElementById('gDiffGrid').innerHTML = DIFFICULTIES.map(d =>
-        `<button type="button" class="chip ${goalDiff === d.id ? 'selected' : ''}" onclick="selectGoalDiff('${d.id}')">${d.label} · ${d.goalXp} XP</button>`
+      document.getElementById('hDiffGrid').innerHTML = DIFFICULTIES.map(d =>
+        `<button type="button" class="chip ${modalDiff === d.id ? 'selected' : ''}" onclick="modalDiff='${d.id}';renderDiffGrid();">${d.label} · ${isQuit ? d.quitXp + ' XP/d' : d.xp + ' XP'}</button>`
       ).join('');
-    }
-
-    function selectGoalDiff(id) {
-      goalDiff = id;
-      renderGoalDiffGrid();
-    }
-
-    function openHabitModal(id = null) {
-      editingHabitId = id;
-      const h = id ? state.habits.find(x => x.id === id) : null;
-      document.getElementById('habitModalTitle').textContent = h ? 'Edytuj nawyk' : 'Nowy nawyk';
-      document.getElementById('hType').value = h ? h.type : 'build';
-      document.getElementById('hName').value = h ? h.name : '';
-      document.getElementById('hAttr').value = h ? h.attr : 'Praca';
-      modalDiff = h && h.difficulty ? h.difficulty : 'medium';
-      modalDays = h && h.days ? [...h.days] : [0,1,2,3,4,5,6];
-      document.getElementById('hDeleteBtn').classList.toggle('hidden', !h);
-      toggleHabitTypeUI();
-      renderDayChips();
-      openModal('habitModal');
     }
 
     function toggleHabitTypeUI() {
       const isQuit = document.getElementById('hType').value === 'quit';
+      document.getElementById('hAttrField').classList.toggle('hidden', isQuit);
       document.getElementById('hDaysField').classList.toggle('hidden', isQuit);
-      document.getElementById('hDiffLabel').textContent = isQuit ? 'Trudność rzucenia' : 'Poziom trudności';
+      document.getElementById('hDiffLabel').textContent = isQuit ? 'Trudność rzucenia (osobny XP)' : 'Poziom trudności';
       renderDiffGrid();
     }
 
@@ -1231,18 +862,32 @@
     }
 
     function toggleModalDay(i) {
-      if (modalDays.includes(i)) modalDays = modalDays.filter(x => x !== i);
-      else modalDays.push(i);
+      modalDays = modalDays.includes(i) ? modalDays.filter(x => x !== i) : [...modalDays, i];
       renderDayChips();
+    }
+
+    function openHabitModal(id = null) {
+      editingHabitId = id;
+      const h = id ? state.habits.find(x => x.id === id) : null;
+      document.getElementById('habitModalTitle').textContent = h ? 'Edytuj nawyk' : 'Nowy nawyk';
+      document.getElementById('hType').value = h ? h.type : 'build';
+      document.getElementById('hName').value = h ? h.name : '';
+      document.getElementById('hAttr').value = h && ATTRS.includes(h.attr) ? h.attr : 'Praca';
+      modalDiff = h && h.difficulty ? h.difficulty : 'medium';
+      modalDays = h && h.days ? [...h.days] : [0,1,2,3,4,5,6];
+      document.getElementById('hDeleteBtn').classList.toggle('hidden', !h);
+      toggleHabitTypeUI();
+      renderDayChips();
+      openModal('habitModal');
     }
 
     function saveHabit() {
       const type = document.getElementById('hType').value;
       const name = document.getElementById('hName').value.trim();
-      const attr = document.getElementById('hAttr').value;
       if (!name) return;
       const dObj = DIFFICULTIES.find(d => d.id === modalDiff) || DIFFICULTIES[1];
       const xp = type === 'quit' ? dObj.quitXp : dObj.xp;
+      const attr = type === 'quit' ? null : document.getElementById('hAttr').value;
 
       if (editingHabitId) {
         const h = state.habits.find(x => x.id === editingHabitId);
@@ -1253,105 +898,113 @@
         }
       } else {
         state.habits.push({
-          id: String(Date.now()),
-          type, name, attr, difficulty: modalDiff, xp,
+          id: String(Date.now()), type, name, attr, difficulty: modalDiff, xp,
           days: type === 'build' ? (modalDays.length ? modalDays : [0,1,2,3,4,5,6]) : [],
-          doneDates: {},
-          startDate: Date.now()
+          doneDates: {}, startDate: Date.now()
         });
       }
-      saveState();
-      closeModal('habitModal');
-      render();
+      saveState(); closeModal('habitModal'); render();
     }
 
     function deleteEditingHabit() {
       if (!editingHabitId) return;
       state.habits = state.habits.filter(x => x.id !== editingHabitId);
-      saveState();
-      closeModal('habitModal');
-      render();
+      saveState(); closeModal('habitModal'); render();
     }
 
-    function openGoalModal() {
-      document.getElementById('gName').value = '';
-      goalDiff = 'medium';
+    function renderGoalDiffGrid() {
+      document.getElementById('gDiffGrid').innerHTML = DIFFICULTIES.map(d =>
+        `<button type="button" class="chip ${goalDiff === d.id ? 'selected' : ''}" onclick="goalDiff='${d.id}';renderGoalDiffGrid();">${d.label} · ${d.goalXp} XP</button>`
+      ).join('');
+    }
+
+    function openGoalModal(id = null) {
+      editingGoalId = id;
+      const g = id ? state.goals.find(x => x.id === id) : null;
+      document.getElementById('goalModalTitle').textContent = g ? 'Edytuj cel' : 'Nowy cel';
+      document.getElementById('gName').value = g ? g.name : '';
+      document.getElementById('gDeadline').value = g ? (g.deadline || '') : '';
+      goalDiff = g ? (g.difficulty || 'medium') : 'medium';
+      document.getElementById('gPlan').value = g ? (g.plan || '') : '';
+      document.getElementById('gNotes').value = g ? (g.notes || '') : '';
+      document.getElementById('gSummary').value = g ? (g.summary || '') : '';
+      document.getElementById('gDeleteBtn').classList.toggle('hidden', !g);
       renderGoalDiffGrid();
       openModal('goalModal');
     }
 
     function saveGoal() {
       const name = document.getElementById('gName').value.trim();
-      const attr = document.getElementById('gAttr').value;
       if (!name) return;
       const dObj = DIFFICULTIES.find(d => d.id === goalDiff) || DIFFICULTIES[1];
-      state.goals.push({ id: 'g' + Date.now(), name, attr, difficulty: goalDiff, xp: dObj.goalXp, done: false });
-      saveState();
-      closeModal('goalModal');
-      render();
+      const payload = {
+        name,
+        deadline: document.getElementById('gDeadline').value,
+        difficulty: goalDiff,
+        xp: dObj.goalXp,
+        plan: document.getElementById('gPlan').value.trim(),
+        notes: document.getElementById('gNotes').value.trim(),
+        summary: document.getElementById('gSummary').value.trim()
+      };
+      if (editingGoalId) {
+        const g = state.goals.find(x => x.id === editingGoalId);
+        if (g) Object.assign(g, payload);
+      } else {
+        state.goals.push({ id: 'g' + Date.now(), ...payload, done: false });
+      }
+      saveState(); closeModal('goalModal'); render();
     }
 
     function toggleGoal(id) {
-      const g = state.goals.find(x => x.id === id);
-      if (!g) return;
+      const g = state.goals.find(x => x.id === id); if (!g) return;
       g.done = !g.done;
-      state.totalXp = Math.max(0, state.totalXp + (g.done ? g.xp : -g.xp));
-      saveState();
-      render();
+      state.goalsXp = Math.max(0, state.goalsXp + (g.done ? g.xp : -g.xp));
+      saveState(); render();
     }
 
-    function deleteGoal(id) {
-      state.goals = state.goals.filter(x => x.id !== id);
-      saveState();
-      render();
+    function deleteEditingGoal() {
+      if (!editingGoalId) return;
+      const g = state.goals.find(x => x.id === editingGoalId);
+      if (g && g.done) state.goalsXp = Math.max(0, state.goalsXp - g.xp);
+      state.goals = state.goals.filter(x => x.id !== editingGoalId);
+      saveState(); closeModal('goalModal'); render();
     }
 
     function openTargetModal() {
       document.getElementById('targetSliders').innerHTML = ATTRS.map(a => `
         <div class="slider-row">
-          <div style="width:92px; font-size:13px;">${a}</div>
-          <input type="range" min="50" max="500" step="25" value="${state.targetAttrs[a] || 150}" id="slider-${a}" oninput="document.getElementById('sval-${a}').textContent = this.value + ' XP'">
-          <div style="width:54px; text-align:right; font-size:12px; color:var(--muted);" id="sval-${a}">${state.targetAttrs[a] || 150} XP</div>
+          <div style="width:94px; font-size:13px;">${a}</div>
+          <input type="range" min="50" max="500" step="25" value="${state.targetAttrs[a] || 150}" id="sl-${a}" oninput="document.getElementById('sv-${a}').textContent = this.value + ' XP'">
+          <div style="width:56px; text-align:right; font-size:12px; color:var(--muted);" id="sv-${a}">${state.targetAttrs[a] || 150} XP</div>
         </div>
       `).join('');
       openModal('targetModal');
     }
 
     function saveTargetAttrs() {
-      ATTRS.forEach(a => {
-        const el = document.getElementById('slider-' + a);
-        if (el) state.targetAttrs[a] = parseInt(el.value, 10);
-      });
-      saveState();
-      closeModal('targetModal');
-      render();
+      ATTRS.forEach(a => { const el = document.getElementById('sl-' + a); if (el) state.targetAttrs[a] = parseInt(el.value, 10); });
+      saveState(); closeModal('targetModal'); render();
     }
 
     function saveAccount() {
-      state.account = document.getElementById('accountNameInput').value.trim();
-      saveState();
-      render();
+      const email = document.getElementById('accountEmailInput').value.trim();
+      if (email && !email.includes('@')) { alert('Podaj poprawny adres e-mail.'); return; }
+      state.accountEmail = email;
+      state.accountName = document.getElementById('accountNameInput').value.trim();
+      saveState(); render();
     }
 
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'scutum-backup.json';
-      a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'scutum-v3-backup.json'; a.click();
     }
 
     function resetAll() {
-      if (!confirm('Na pewno zresetować wszystkie dane?')) return;
-      state = structuredClone(defaultState);
-      saveState();
-      render();
+      if (!confirm('Zresetować wszystkie dane?')) return;
+      state = structuredClone(defaultState); saveState(); render();
     }
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     render();
     setInterval(() => render(), 60000);
   </script>
