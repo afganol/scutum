@@ -1,0 +1,27 @@
+{
+  "name": "Sezon 90",
+  "short_name": "Sezon 90",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1f1c1d",
+  "theme_color": "#1f1c1d",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
